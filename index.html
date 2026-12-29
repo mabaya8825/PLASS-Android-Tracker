@@ -1,94 +1,91 @@
 <!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><meta name="theme-color" content="#315f50"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="default"><link rel="manifest" href="./manifest.json"><link rel="icon" type="image/png" href="./icon-192.png"><link rel="apple-touch-icon" href="./icon-192.png"><title>PLASS Android Tracker</title><style>
 :root{--ink:#163b35;--muted:#637a76;--line:#d4e2dd;--green:#315f50;--bg:#eef4f1;--color:#137d68;font-family:Inter,"Segoe UI",Arial,sans-serif}*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font-size:14px}button,select{font:inherit;color:inherit;background:#fff;border:1px solid #d4e2dd;border-radius:8px;padding:9px 12px;cursor:pointer}button:focus-visible,select:focus-visible{outline:2px solid #198d73;outline-offset:2px}button:hover{border-color:#78aa9c}button[hidden],section[hidden]{display:none!important}.primary{background:#315f50;border-color:#315f50;color:white}.root{width:min(100%,1000px);margin:auto;padding:12px 18px 28px}.datebar{display:flex;align-items:center;justify-content:center;gap:11px;padding:12px 0 16px;min-height:53px;color:#21443c}.datebar time{font-size:clamp(18px,3.0vw,30px);font-weight:760;letter-spacing:-.65px;font-variant-numeric:tabular-nums;white-space:nowrap}.appicon{width:34px;height:34px;border-radius:9px;flex-shrink:0}.datebar .install{font-size:12px;margin-left:auto}.datebar .clock-wrap{flex:1;min-width:0}.activity{background:white;border:1px solid var(--line);border-radius:13px 13px 0 0;padding:16px 17px 12px}.activity-top{display:flex;justify-content:space-between;align-items:center;gap:10px}.category{color:var(--color);font-weight:750;font-size:10px;letter-spacing:.085em;text-transform:uppercase}.live{font-size:11px;color:#32836c;font-weight:650;display:flex;align-items:center;gap:6px}.dot{display:inline-block;background:#20a47a;width:7px;height:7px;border-radius:50%}.activity h1{font-size:clamp(20px,3.2vw,29px);line-height:1.16;letter-spacing:-.45px;margin:7px 0 6px}.desc{font-size:12px;line-height:1.4;color:#566f6a;margin:0}.activity-bottom{display:flex;align-items:center;gap:10px;margin-top:11px;flex-wrap:wrap;font-size:11px;color:var(--muted)}#location{font-weight:650;color:#285b51}.battery{margin-left:auto;display:flex;align-items:center;gap:6px}.battery-track{width:52px;height:6px;border-radius:6px;overflow:hidden;background:#dfe9e5}.battery-track i{height:100%;display:block;background:#23a47e;border-radius:6px}.progress{background:#e9eeeb;height:3px;border-radius:5px;margin-top:10px;overflow:hidden}.progress i{display:block;height:100%;background:var(--color);transition:width .2s}.map{border:1px solid var(--line);border-top:0;border-radius:0 0 13px 13px;overflow:hidden;background:white}.canvas-wrap{position:relative;background:#e2eeeb;overflow:hidden}#house{display:block;width:100%;height:clamp(360px,54vw,510px);cursor:grab;touch-action:none}#house:active{cursor:grabbing}.floor-pill{position:absolute;top:12px;right:12px;pointer-events:none;background:#f8fbf8df;padding:6px 9px;border:1px solid #ccddd4;border-radius:7px;color:#315f50;font-size:11px;font-weight:700}.mapcontrols{position:absolute;right:10px;bottom:10px;display:flex;gap:5px}.mapcontrols button{padding:7px 10px;background:#ffffffea;box-shadow:0 1px 6px #163b3422;font-size:16px;line-height:1}.scene-info{position:absolute;left:10px;bottom:10px;display:flex;gap:5px;align-items:center;padding:7px 9px;background:#ffffffe0;border:1px solid #caddd6;border-radius:7px;font-size:11px;color:#3a5c54;max-width:calc(100% - 166px);pointer-events:none}.scene-info span:first-child{background:#17a893;width:7px;height:7px;border-radius:50%;flex-shrink:0}.scene-info span:last-child{overflow:hidden;white-space:nowrap;text-overflow:ellipsis}.playbar{padding:9px 11px;display:flex;align-items:center;gap:6px;flex-wrap:wrap}.playbar button,.playbar select{padding:7px 10px;font-size:12px}.playbar .alertBtn{margin-left:auto;color:#925152;border-color:#e6c8c6;background:#fff9f8}.schedule-panel{margin-top:13px;border:1px solid var(--line);border-radius:13px;background:white;overflow:hidden}.schedule-top{padding:14px 15px;border-bottom:1px solid #e5eeea;display:flex;justify-content:space-between;align-items:center;gap:9px;flex-wrap:wrap}.schedule-heading h2{font-size:18px;margin:0 0 3px;letter-spacing:-.25px}.schedule-heading small{color:var(--muted);font-size:12px}.nav{display:flex;gap:5px;align-items:center;flex-wrap:wrap}.nav button{padding:7px 10px;font-size:12px}.schedule-block{margin:0;padding:10px 13px;border-bottom:1px solid #e7efeb;border-left:4px solid var(--block-color)}.schedule-block:last-child{border-bottom:0}.schedule-block.now{background:#edf8f3}.schedule-head{display:grid;grid-template-columns:112px 1fr auto;align-items:center;gap:9px;padding:1px 0 5px}.hours{font-size:11px;font-weight:700;font-variant-numeric:tabular-nums;color:#526f67}.schedule-head strong{font-size:14px}.now-tag{font-size:9px;font-weight:800;color:#198268;letter-spacing:.07em}.schedule-actions{padding-left:0}.schedule-action{display:grid;grid-template-columns:112px minmax(0,1fr) 140px 13px;gap:9px;align-items:center;font-size:12px;color:#536c66;padding:6px 0 4px;line-height:1.3}.schedule-action>span:first-child{font-size:11px;font-variant-numeric:tabular-nums}.schedule-action>small{font-size:11px;color:#72857f}.schedule-action.current-action{font-weight:700;color:#16725c}.schedule-action>i{font-style:normal;color:#18866a}.details{border:1px solid var(--line);background:white;border-radius:12px;margin-top:13px;padding:12px 14px}.details summary{font-weight:700;cursor:pointer}.details .desc{margin-top:8px}.residents{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-top:12px}.person{display:flex;gap:7px;align-items:center;background:#f3f7f5;border-radius:8px;padding:8px}.person b,.person small{display:block}.person b{font-size:12px}.person small{font-size:10px;color:#647a71;margin-top:2px}.avatar{border-radius:50%;width:27px;height:27px;display:grid;place-items:center;font-size:11px;font-weight:700;color:white;flex-shrink:0}.stats{display:flex;gap:12px;margin:13px 0;flex-wrap:wrap;font-size:12px;color:#586f67}.stats b{color:#214d43}.log{max-height:180px;overflow:auto;list-style:none;padding:0;margin:8px 0}.log li{display:grid;grid-template-columns:50px 1fr;gap:7px;padding:5px 0;border-bottom:1px solid #ebf0ec;font-size:11px}.log time{font-variant-numeric:tabular-nums;color:#6c8478}footer{display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap;margin-top:13px;color:#6c8479;font-size:11px}footer a{color:#315f50;text-decoration:none}footer a:hover{text-decoration:underline}
 @media(max-width:600px){.root{padding:7px 8px 18px}.datebar{gap:7px;padding:8px 1px 10px}.datebar time{font-size:clamp(13px,4.15vw,23px);letter-spacing:-.35px}.appicon{width:27px;height:27px}.datebar .install{padding:6px 7px;font-size:10px}.activity{padding:12px 12px 10px}.activity h1{font-size:21px}.activity-bottom{margin-top:8px}.desc{font-size:12px}.canvas-wrap #house{height:clamp(300px,77vw,405px)}.mapcontrols button{font-size:14px;padding:6px 8px}.playbar{padding:8px;gap:5px}.playbar button,.playbar select{padding:7px 8px;font-size:11px}.scene-info{font-size:10px;max-width:calc(100% - 140px);left:7px;bottom:7px}.mapcontrols{right:7px;bottom:7px}.floor-pill{top:8px;right:8px;font-size:10px}.schedule-top{padding:12px 10px}.schedule-heading h2{font-size:16px}.nav{gap:4px}.nav button{padding:6px 8px;font-size:11px}.schedule-block{padding:9px 9px}.schedule-head{grid-template-columns:89px minmax(0,1fr) auto;gap:6px}.hours{font-size:10px}.schedule-head strong{font-size:12px}.schedule-action{grid-template-columns:89px minmax(0,1fr) 12px;gap:5px;font-size:11px;padding:7px 0}.schedule-action>span:first-child{font-size:10px}.schedule-action>small{display:none}.residents{grid-template-columns:repeat(2,minmax(0,1fr))}.mapcontrols button:last-child{display:none}}
-</style></head><body><main class="root"><header class="datebar"><img src="./icon-192.png" class="appicon" alt="PLASS Android Tracker"><div class="clock-wrap"><time id="clock">12/28/2026 Monday 04:00:00</time></div><button id="installBtn" class="install" aria-label="Install PLASS Android Tracker">Install</button></header>
-<section class="activity" aria-label="Current android activity"><div class="activity-top"><div class="category" id="category">Caregiving / hygiene</div><span class="live"><i class="dot"></i><span id="liveStatus">Autoplay</span></span></div><h1 id="taskName">Baby: quiet overnight check</h1><p id="taskDesc" class="desc"></p><div class="activity-bottom"><span id="location">Kitchen</span><span>·</span><span id="floorName">First floor</span><span class="battery" aria-label="Battery charge">Battery <strong id="battery">100%</strong><span class="battery-track"><i id="batteryBar" style="width:100%"></i></span></span><span id="progressText">0%</span></div><div class="progress"><i id="progressBar" style="width:0%"></i></div></section>
+.session-toggle{border:0;border-radius:0;background:transparent;width:100%;text-align:left;padding:4px 0;cursor:pointer}.session-toggle:hover{color:#14765e}.session-state{font-size:15px;color:#496d65;white-space:nowrap}.schedule-block{padding-top:9px;padding-bottom:9px}</style></head><body><main class="root"><header class="datebar"><img src="./icon-192.png" class="appicon" alt="PLASS Android Tracker"><div class="clock-wrap"><time id="clock">12/28/2026 Monday 04:00:00</time></div><button id="installBtn" class="install" aria-label="Install PLASS Android Tracker">Install</button></header>
+<section class="activity" aria-label="Current android activity"><div class="activity-top"><div class="category" id="category">Caregiving / hygiene</div><span class="live"><i class="dot"></i><span id="liveStatus">Autoplay</span></span></div><h1 id="taskName">Baby: early morning care</h1><p id="taskDesc" class="desc"></p><div class="activity-bottom"><span id="location">Kitchen</span><span>·</span><span id="floorName">First floor</span><span class="battery" aria-label="Battery charge">Battery <strong id="battery">100%</strong><span class="battery-track"><i id="batteryBar" style="width:100%"></i></span></span><span id="progressText">0%</span></div><div class="progress"><i id="progressBar" style="width:0%"></i></div></section>
 <section class="map" aria-label="Live floor view"><div class="canvas-wrap"><canvas id="house" aria-label="Animated isometric floor that follows the android"></canvas><span class="floor-pill">Following android</span><div class="scene-info"><span></span><span id="sceneStatus">Android walking</span></div><div class="mapcontrols"><button id="rotate" aria-label="Rotate floor view">↻</button><button id="minus" aria-label="Zoom out">−</button><button id="plus" aria-label="Zoom in">+</button><button id="resetView" aria-label="Reset camera">⌂</button></div></div><div class="playbar"><button id="play" class="primary">Ⅱ Pause</button><select id="speed" aria-label="Simulation speed"><option value="1">1 min/s</option><option value="4">4 min/s</option><option value="8" selected>8 min/s</option><option value="20">20 min/s</option><option value="60">60 min/s</option></select><button id="restart">Reset week</button><button id="interrupt" class="alertBtn">Care alert</button></div></section>
 <section class="schedule-panel" aria-label="Daily household schedule"><div class="schedule-top"><div class="schedule-heading"><h2>Daily schedule</h2><small id="scheduleDate">Monday · 12/28/2026</small></div><nav class="nav" aria-label="Browse the weekly schedule"><button id="prevDay" aria-label="Previous day">‹ Previous</button><button id="nextDay" aria-label="Next day">Next ›</button><button id="liveDay" hidden>Live day</button><button id="goDay" hidden>Play this day</button></nav></div><div id="dailySchedule"></div></section>
 <details class="details"><summary>Household status and activity log</summary><div id="residents" class="residents"></div><div class="stats"><span>Groceries <b id="food">72%</b></span><span>Laundry <b id="laundry">2</b> loads</span><span>Medicine <b id="meds">7</b> packs</span><span>Completed <b id="taskCount">0</b></span></div><p class="desc" id="queueMsg"></p><p class="desc">Parents or a designated human caregiver cover care during charging and overnight. Medicines are inventoried for human verification.</p><ul class="log" id="log"></ul><button id="logDownload">Export CSV</button></details>
 <footer><a href="https://mabaya8825.github.io/plass-app-manager/">PLASS Apps</a><a href="https://docs.google.com/spreadsheets/d/10Lwh1OQN9bVJcX6vWkmin4_FkcMTq0Y_YkpmBR0KXcQ/edit#gid=74011962" target="_blank" rel="noopener">House schedule spreadsheet</a><span>Fictional household simulation</span></footer></main><script>
 'use strict';
 const $=id=>document.getElementById(id), DAYS=['Monday','Tuesday','Wednesday','Thursday','Friday','Saturday','Sunday'], C={meal:'#cf8532',care:'#8a68b8',flex:'#437fb8',quiet:'#868ca2',charge:'#1e9976',standby:'#af6570',alert:'#cc5c68'};
-const categoryNames={meal:'Meals / cooking',care:'Caregiving / hygiene',flex:'Flexible household operations',quiet:'Quiet household tasks',charge:'Charging / rest',standby:'Emergency standby',alert:'Priority care alert'};
-const BLOCKS=[{h:0,k:'charge',name:'Charging / rest'},{h:2,k:'care',name:'Post-charge care · overnight'},{h:4,k:'meal',name:'Breakfast & packed lunches'},{h:6,k:'charge',name:'Charging / rest'},{h:8,k:'care',name:'Post-charge care · morning'},{h:10,k:'meal',name:'Lunch & feeding'},{h:12,k:'flex',name:'Afternoon household work'},{h:14,k:'charge',name:'Charging / rest'},{h:16,k:'care',name:'Post-charge care · afternoon'},{h:18,k:'meal',name:'Dinner & feeding'},{h:20,k:'quiet',name:'Evening handover & quiet tasks'},{h:22,k:'charge',name:'Charging / rest'}];
+const categoryNames={meal:'Meals / cooking',care:'Caregiving / hygiene',flex:'Flexible household operations',quiet:'Quiet household tasks',charge:'Charging / self-maintenance',standby:'Standby / monitoring',alert:'Priority care alert'};
+const BLOCKS=[{h:0,k:'standby',name:'Standby / monitoring'},{h:2,k:'charge',name:'Charging / self-maintenance'},{h:4,k:'care',name:'Caregiving / hygiene'},{h:6,k:'meal',name:'Meals / food'},{h:8,k:'charge',name:'Charging / self-maintenance'},{h:10,k:'care',name:'Caregiving / hygiene'},{h:12,k:'flex',name:'Cleanup'},{h:14,k:'charge',name:'Charging / self-maintenance'},{h:16,k:'care',name:'Caregiving / hygiene'},{h:18,k:'meal',name:'Meals / food'},{h:20,k:'charge',name:'Charging / self-maintenance'},{h:22,k:'care',name:'Caregiving / hygiene'}];
+function blockFor(b,d){const wd=weekdayIndex(d);if(wd===5&&(b.h===12||b.h===18))return {...b,k:'flex',name:'Laundry / folding'};if(wd===6&&b.h===12)return {...b,k:'flex',name:'Cleaning'};if(wd===6&&b.h===18)return {...b,k:'flex',name:'Inventory / restocking'};return b;}
 const today=new Date(), BASE_MONDAY=Date.UTC(today.getFullYear(),today.getMonth(),today.getDate()-((today.getDay()+6)%7));
 const weekdayIndex=d=>((d%7)+7)%7;
 function dateInfo(d){const x=new Date(BASE_MONDAY+d*86400000);return {date:String(x.getUTCMonth()+1).padStart(2,'0')+'/'+String(x.getUTCDate()).padStart(2,'0')+'/'+x.getUTCFullYear(),day:DAYS[weekdayIndex(d)]};}
 function dateTime(d,m,seconds){let info=dateInfo(d);return info.date+' '+info.day+' '+fmt(m,false)+':'+String(seconds).padStart(2,'0');}
-const FLEX=['Grocery restocking & room cleaning','Household restocking & room cleaning','Medicine delivery & room cleaning','Bedding & room cleaning','Fresh groceries & room cleaning','Weekend laundry & meal preparation','Weekly batch meal preparation & laundry'];
-const QUIET=DAYS.map(()=> 'Evening care & quiet cleanup');
 const ROOMS={laundry:{n:'Laundry / dock',f:0,x:0,y:0,w:5.5,d:4.45,p:[3.15,3.5],fill:'#b8d8d3'},kitchen:{n:'Kitchen',f:0,x:5.5,y:0,w:6.1,d:4.45,p:[8.55,3.05],fill:'#f3dfb5'},dining:{n:'Dining room',f:0,x:11.6,y:0,w:6.1,d:4.45,p:[14.65,3.6],fill:'#e8d6bf'},toilet:{n:'Toilet',f:0,x:0,y:6.1,w:5.5,d:4.65,p:[2.75,7.05],fill:'#d0e5ef'},family:{n:'Family room',f:0,x:5.5,y:6.1,w:6.1,d:4.65,p:[8.55,7.15],fill:'#e5d9c5'},living:{n:'Living room',f:0,x:11.6,y:6.1,w:6.1,d:4.65,p:[14.65,7.2],fill:'#daddcc'},parents:{n:'Parents’ room',f:1,x:0,y:0,w:5.5,d:4.45,p:[2.75,3.35],fill:'#dfd5e8'},bath2:{n:'Bathroom 2',f:1,x:5.5,y:0,w:6.1,d:4.45,p:[8.55,3.25],fill:'#cce2ef'},sons:{n:'Sons’ room',f:1,x:11.6,y:0,w:6.1,d:4.45,p:[14.65,3.45],fill:'#d5dfef'},baby:{n:'Baby’s room',f:1,x:0,y:6.1,w:5.5,d:4.65,p:[2.75,7.12],fill:'#f0d5df'},bath1:{n:'Bathroom 1',f:1,x:5.5,y:6.1,w:6.1,d:4.65,p:[8.55,7.12],fill:'#cce2ef'},grandma:{n:'Grandmother',f:1,x:11.6,y:6.1,w:6.1,d:4.65,p:[14.65,7.15],fill:'#e1d9ee'},entry:{n:'Entry',f:0,x:17.7,y:6.1,w:2.7,d:4.65,p:[19.15,9.45],fill:'#c7d9b6'},stairs:{n:'Staircase',f:0,x:17.7,y:0,w:2.7,d:6.1,p:[19.05,5.27],fill:'#ddc9a0'},dock:{n:'Charging dock',f:0,x:3.72,y:1.05,p:[4.15,1.71]}};
 const roomOf=x=>ROOMS[x]||ROOMS.laundry;
 const T=(start,end,k,room,title,desc,extra={})=>({start,end,k,room,title,desc,...extra});
 function plan(day){
-const wk=weekdayIndex(day),weekend=wk>=5;
+const wd=weekdayIndex(day),weekend=wd>=5;
+const charge=(start,title)=>T(start,start+120,'charge','dock',title,'Recharge at the laundry-room dock, run self-diagnostics and check sensors. The designated human caregiver covers the household.');
 const tasks=[
-T(0,120,'charge','dock','Overnight charging','Continue charging on the laundry-room platform until 02:00. The responsible human caregiver covers the household.'),
-T(120,150,'care','baby','Baby: quiet overnight check','Check with the caregiver, assist with feeding or diaper changes only as needed, and keep the baby’s sleep undisturbed.'),
-T(150,185,'care','grandma','Grandmother: overnight safety check','Quietly check comfort and safety; notify the responsible caregiver if help is needed. Do not wake her for routine tasks.'),
-T(185,215,'care','baby','Baby: quiet care and observation','Remain nearby, offer caregiver-directed support if the baby wakes, and prepare clean supplies.'),
-T(215,240,'care','grandma','Grandmother: comfort and care handover','Check the rest environment and share concerns with the caregiver.'),
-T(240,268,'meal','kitchen','Breakfast ingredients','Wash and prepare ingredients; set out cookware.'),
-T(268,325,'meal','kitchen',weekend?'Prepare family breakfast':'Prepare breakfast & packed lunches','Prepare breakfast and pack school and work meals when needed.'),
-T(325,360,'meal','dining','Set out breakfast and packed lunches','Set the table and portion breakfast; leave packed meals ready for the family.',{effect:'meal'}),
-T(360,480,'charge','dock','Morning charging','Recharge while parents or the designated caregiver cover breakfast and morning care.'),
-T(480,515,'care','baby','Baby: feeding, diaper and dressing','Assist the designated caregiver with feeding, a fresh diaper and morning hygiene.'),
-T(515,550,'care','grandma','Grandmother: morning care','Help with orientation, dressing, comfort and supervised hygiene at her own pace.'),
-T(550,580,'care','baby','Baby: play and comfort','Support age-appropriate supervised play, comfort and nap preparation.'),
-T(580,600,'care','grandma','Grandmother: companionship and care check','Provide calm conversation and communicate any concerns to her caregiver.'),
-T(600,653,'meal','kitchen','Cook lunch','Prepare lunch for grandmother, baby and available family.'),
-T(653,674,'meal','dining','Baby: lunch and feeding','Prepare and serve the baby’s meal with the designated caregiver present.'),
-T(674,698,'meal','dining','Grandmother: lunch and feeding','Serve lunch and provide supervised meal assistance.',{effect:'meal'}),
-T(698,720,'meal','kitchen','Store leftovers and clean feeding supplies','Refrigerate leftovers and prepare clean feeding supplies.'),
-T(840,960,'charge','dock','Afternoon charging','Recharge on the laundry-room platform; the designated human caregiver covers any ongoing care.'),
-T(960,990,'care','baby','Baby: afternoon feeding and diaper check','Support feeding, a diaper change and a comfort check with the caregiver.'),
-T(990,1020,'care','grandma','Grandmother: afternoon care','Check comfort, support supervised hygiene and provide companionship.'),
-T(1020,1050,'care','baby','Baby: play, comfort and parent handover','Support supervised play and tell the returning parents about the baby’s day.'),
-T(1050,1080,'care','grandma','Grandmother: evening check and handover','Provide companionship and share any care updates with the family.'),
-T(1080,1138,'meal','kitchen','Cook dinner','Prepare the evening family meal.'),
-T(1138,1160,'meal','dining','Baby: evening meal and feeding','Set up the high chair and assist the caregiver with the baby’s evening meal.'),
-T(1160,1200,'meal','dining','Family dinner and grandmother feeding','Serve dinner and provide supervised assistance.',{effect:'meal'}),
-T(1200,1225,'care','baby','Baby: bedtime hygiene and settling','Prepare bath supplies, support caregiver-supervised hygiene, change diaper if needed and help settle the baby.'),
-T(1225,1245,'care','grandma','Grandmother: bedtime comfort and handover','Assist the caregiver with bedtime comfort and familiar routines.'),
-T(1245,1275,'quiet','kitchen','Quiet kitchen cleanup','Wipe counters and organize dishes without noisy appliances.'),
-T(1275,1320,'quiet','laundry','Quiet folding and organization','Fold remaining clothes or towels and organize supplies or shared household items.',{effect:'fold'}),
-T(1320,1440,'charge','dock','Overnight charging','Begin the four-hour overnight charge, continuing until 02:00.')];
-const preclean=[
-[T(720,735,'flex','entry','Receive grocery delivery','Collect delivered groceries at the entrance.',{effect:'delivery'}),T(735,765,'flex','kitchen','Restock fridge and pantry','Unpack, sort and refrigerate delivered ingredients.',{effect:'groceries'})],
-[T(720,745,'flex','kitchen','Restock household supplies','Inspect pantry, baby supplies and household essentials.'),T(745,765,'flex','family','Organize common areas','Return items to their places and prepare the home for the family.')],
-[T(720,735,'flex','entry','Receive medicine delivery','Collect sealed medicine package at the entrance.',{effect:'delivery'}),T(735,765,'flex','kitchen','Medicine inventory and caregiver reminder','Check labels, count sealed items and flag discrepancies for human verification.',{effect:'meds'})],
-[T(720,745,'flex','laundry','Prepare fresh sheets and towels','Collect and sort bedding and towels; defer washing to the weekend.'),T(745,765,'flex','bath2','Refresh bathrooms','Clean accessible surfaces and replenish supplies.')],
-[T(720,735,'flex','entry','Receive fresh groceries','Collect fresh produce and ingredients for the weekend.',{effect:'delivery'}),T(735,765,'flex','kitchen','Restock weekend ingredients','Sort and refrigerate food for the weekly meal preparation.',{effect:'groceries'})]
+T(0,120,'standby','family','Standby / monitoring','Remain available for care alerts and let the household sleep. The responsible human caregiver remains on duty.'),
+charge(120,'Overnight charging / self-maintenance'),
+T(240,270,'care','baby','Baby: early morning care','Quietly check the baby, help the caregiver with feeding or changing if needed, and avoid waking a sleeping baby for routine tasks.'),
+T(270,300,'care','grandma','Grandmother: early morning care','Check comfort and safety with the caregiver; support hygiene when she is awake.'),
+T(300,330,'care','baby','Baby: feeding and hygiene','Assist with feeding, a fresh diaper, washing and dressing as needed.'),
+T(330,360,'care','grandma','Grandmother: morning hygiene','Assist with dressing, hygiene and a calm morning routine when she is ready.'),
+T(360,385,'meal','kitchen','Cook breakfast','Prepare breakfast for the household.'),
+T(385,405,'meal','kitchen',weekend?'Portion breakfast and prepare ingredients':'Pack school and work lunches','Set out meals for the family and prepare ingredients for later meals.'),
+T(405,435,'meal','dining','Serve breakfast','Serve breakfast and assist the designated caregiver with the baby and grandmother.',{effect:'meal'}),
+T(435,480,'meal','kitchen',weekend?'Prepare lunch and make-ahead dinner':'Prepare lunch and dinner ingredients','Prepare and safely store lunch'+(weekend?' and dinner portions so the family can reheat them later during the laundry or inventory session.':'; portion ingredients for the evening meal.') ),
+charge(480,'Morning charging / self-maintenance'),
+T(600,630,'care','baby','Baby: diaper and hygiene','Assist the caregiver with changing, washing and comfort.'),
+T(630,660,'care','grandma','Grandmother: hygiene and companionship','Assist with personal hygiene and provide calm orientation and companionship.'),
+T(660,690,'care','dining','Baby: lunch and feeding','Serve the prepared meal and assist with feeding under caregiver supervision.'),
+T(690,720,'care','dining','Grandmother: lunch and feeding','Serve the prepared lunch and assist her according to the caregiver’s guidance.'),
+charge(840,'Afternoon charging / self-maintenance'),
+T(960,990,'care','baby','Baby: afternoon feeding and diaper','Help with the baby’s feeding, fresh diaper and comfort.'),
+T(990,1020,'care','grandma','Grandmother: afternoon care','Check comfort and support supervised hygiene and companionship.'),
+T(1020,1050,'care','baby','Baby: play and parent handover','Support supervised play and update the returning parents.'),
+T(1050,1080,'care','grandma','Grandmother: evening check','Provide companionship and hand over care updates to the family.'),
+charge(1200,'Evening charging / self-maintenance'),
+T(1320,1350,'care','baby','Baby: bedtime and quiet check','Assist the parent with bedtime hygiene or care as needed; allow the baby to sleep undisturbed.'),
+T(1350,1380,'care','grandma','Grandmother: bedtime comfort','Support her evening routine when needed; check quietly if she is sleeping.'),
+T(1380,1410,'care','baby','Baby: overnight comfort and observation','Stay nearby and assist the responsible caregiver if the baby wakes.'),
+T(1410,1440,'care','grandma','Grandmother: overnight check and handover','Quietly check her comfort and inform the responsible caregiver of any concerns.')
 ];
-const rooms=[
-T(765,780,'flex','parents','Clean parents’ bedroom','Tidy, dust and make the bed before the parents return.'),
-T(780,795,'flex','sons','Clean sons’ bedroom','Tidy both beds and clean the children’s room before school ends.'),
-T(795,810,'flex','baby','Refresh baby’s room','Clean and organize the room while the baby is with the caregiver.'),
-T(810,825,'flex','grandma','Refresh grandmother’s room','Clean and organize with her consent while she is with the caregiver.'),
-T(825,840,'flex','bath1','Clean bathroom and shared surfaces','Clean accessible surfaces and prepare fresh towels.')];
-const weekendWork=wk===5?[
-T(720,745,'flex','laundry','Saturday family laundry','Sort family laundry and start the washer.',{effect:'wash'}),
-T(745,775,'meal','kitchen','Weekly meal preparation: ingredients','Wash, portion and label ingredients for the week.'),
-T(775,795,'flex','laundry','Transfer laundry and start drying','Move the washed load to drying and start another load if needed.'),
-T(795,825,'meal','kitchen','Weekly meal preparation: batch cooking','Prepare and portion make-ahead family meals.'),
-T(825,840,'flex','laundry','Fold and organize clean laundry','Fold and put away dry clothes and towels.',{effect:'fold'})
-]:[
-T(720,745,'flex','laundry','Sunday laundry and linens','Sort bedding and remaining clothes and start a wash.',{effect:'wash'}),
-T(745,795,'meal','kitchen','Weekly meal preparation: batch cooking','Cook and portion meals for the coming work and school week.'),
-T(795,810,'flex','laundry','Transfer laundry and dry linens','Move the finished wash to drying.'),
-T(810,830,'meal','kitchen','Weekly meal preparation: storage','Label and refrigerate or freeze prepared portions as appropriate.'),
-T(830,840,'flex','laundry','Fold and organize remaining laundry','Fold dry items and leave any unfinished items in the quiet-work queue.',{effect:'fold'})
+const clean=[
+T(720,738,'flex','parents','Clean parents’ room','Make the bed, dust and tidy.'),
+T(738,756,'flex','sons','Clean sons’ room','Tidy both beds and put study materials away before school ends.'),
+T(756,774,'flex','baby','Refresh baby’s room','Clean and organize the room while the baby is with the caregiver.'),
+T(774,792,'flex','grandma','Refresh grandmother’s room','Clean and organize with her consent while she is with the caregiver.'),
+T(792,816,'flex','bath2','Clean bathrooms','Wipe accessible surfaces and exchange towels.'),
+T(816,840,'flex','kitchen','Kitchen and common-area cleanup','Wash dishes, wipe surfaces and restore shared items.')
 ];
-return tasks.concat(weekend?weekendWork:preclean[wk].concat(rooms)).sort((a,b)=>a.start-b.start).map((x,i)=>({...x,id:i}));
+const dinner=[
+T(1080,1135,'meal','kitchen','Cook dinner','Prepare the evening family meal.'),
+T(1135,1160,'meal','dining','Baby: evening meal','Assist the responsible caregiver with the baby’s evening food.'),
+T(1160,1200,'meal','dining','Serve family dinner','Serve the family and support grandmother’s meal.',{effect:'meal'})
+];
+function laundryBlock(start,second){
+return [
+ T(start,start+20,'flex','laundry',second?'Sort remaining laundry':'Sort and start family laundry','Sort clothes or linens and begin a wash.',{effect:'wash',loads:2}),
+ T(start+20,start+60,'flex','laundry','Wash and transfer laundry','Monitor the wash cycle; transfer completed loads to drying and start the next load as needed.'),
+ T(start+60,start+95,'flex','laundry','Dry and fold clothes','Fold clean dry clothes and towels while remaining loads dry.',{effect:'fold',loads:1}),
+ T(start+95,start+120,'flex','laundry','Fold and put away clothes','Finish folding dry items and organize clean clothes for the household.',{effect:'fold',loads:1})
+];}
+const inventory=[
+T(1080,1105,'flex','kitchen','Fridge and pantry inventory','Count food and pantry supplies; list missing items.'),
+T(1105,1130,'flex','entry','Receive weekly grocery delivery','Collect the prearranged grocery delivery and check it against the list.',{effect:'delivery'}),
+T(1130,1160,'flex','kitchen','Restock fridge and pantry','Organize the delivered groceries and make a weekly shopping list.',{effect:'groceries'}),
+T(1160,1185,'flex','grandma','Medicine and care supplies inventory','Check sealed medication and care-supply stock with the caregiver; flag items needing replenishment.',{effect:'meds'}),
+T(1185,1200,'flex','family','Household inventory and weekly plan','Review supplies and note needed purchases for next week.')
+];
+return tasks.concat(wd===5?laundryBlock(720,false):clean,wd===5?laundryBlock(1080,true):wd===6?inventory:dinner).sort((a,b)=>a.start-b.start).map((x,i)=>({...x,id:i}));
 }
 function fmt(min,ampm=true){min=((Math.floor(min)%1440)+1440)%1440;let h=Math.floor(min/60),m=String(min%60).padStart(2,'0');return ampm?`${String(h%12||12).padStart(2,'0')}:${m} ${h<12?'AM':'PM'}`:`${String(h).padStart(2,'0')}:${m}`;}
-function weekRow(b){return [fmt(b.h*60,false)+'–'+fmt((b.h+2)*60,false),...DAYS.map((d,i)=>b.k==='flex'?FLEX[i]:b.k==='quiet'?QUIET[i]:b.name)];}
-let absolute=120, day=0, minute=120, schedule=plan(0), current=null, work=null, battery=100, grocery=72, laundry=2, meds=7, foldQueue=[], logs=[], done=new Set(), alert=null, playing=true, rate=8, lastEvent='', lastBlock=-1, show='0', follow=true, angle=-0.56, zoom=1, justJump=true, dayCompleted=0, carry=[];
+function weekRow(b){return [fmt(b.h*60,false)+'–'+fmt((b.h+2)*60,false),...DAYS.map((d,i)=>blockFor(b,i).name)];}
+let absolute=240, day=0, minute=240, schedule=plan(0), current=null, work=null, battery=100, grocery=72, laundry=2, meds=7, foldQueue=[], logs=[], done=new Set(), alert=null, playing=true, rate=8, lastEvent='', lastBlock=-1, show='0', follow=true, angle=-0.56, zoom=1, justJump=true, dayCompleted=0, carry=[];
 const robot={f:0,x:ROOMS.dock.p[0],y:ROOMS.dock.p[1],room:'dock',route:[],target:'dock',moving:false,phase:0};
 const clamp=(x,a,b)=>Math.max(a,Math.min(b,x));
 function writeLog(s,tag=''){logs.unshift({time:fmt(minute,false),day:DAYS[weekdayIndex(day)],week:Math.floor(day/7)+1,text:s,tag});if(logs.length>600)logs.pop();$('log').innerHTML=logs.slice(0,16).map(l=>`<li><time>${l.time}</time><span>${escapeHtml(l.text)}</span></li>`).join('');}
 function escapeHtml(s){return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
-function effect(t){if(t.effect==='meal')grocery=clamp(grocery-7,0,100);if(t.effect==='groceries')grocery=clamp(grocery+65,0,100);if(t.effect==='wash'){laundry=Math.max(0,laundry-1);foldQueue.push('Clean clothes / towels');}if(t.effect==='fold'&&foldQueue.length)foldQueue.shift();if(t.effect==='meds')meds+=7;}
+function effect(t){if(t.effect==='meal')grocery=clamp(grocery-5,0,100);if(t.effect==='groceries')grocery=clamp(grocery+65,0,100);if(t.effect==='wash'){const n=Math.min(laundry,t.loads||1);laundry-=n;for(let i=0;i<n;i++)foldQueue.push('Clean clothes / towels');}if(t.effect==='fold'){for(let i=0;i<(t.loads||1)&&foldQueue.length;i++)foldQueue.shift();}if(t.effect==='meds')meds+=7;}
 function taskAt(m){let t=schedule.find(t=>m>=t.start&&m<t.end)||schedule[0];if(t.optional&&!foldQueue.length&&!carry.length)return {...t,k:'standby',room:'dock',title:'Early docking / standby',desc:'No outstanding quiet work; android is available at the dock.'};if(t.optional&&carry.length&&!foldQueue.length)return {...t,room:carry[0].room,title:'Finish queued task',desc:carry[0].title,carryTask:true};return t;}
 function queueMiss(t){if(t&&(t.k==='flex'||t.k==='quiet')&&!carry.some(x=>x.title===t.title)){carry.push(t);writeLog('Deferred: '+t.title+' · moved to quiet queue.');}}
 function complete(t){if(!t||done.has(t.id)||(!t.optional&&carry.some(c=>c.id===t.id&&c.title===t.title)))return;if(t.k!=='charge'&&t.k!=='standby'){done.add(t.id);effect(t);if(t.carryTask&&carry.length){let c=carry.shift();effect(c);writeLog('Completed deferred: '+c.title);}writeLog('Completed: '+t.title);}}
@@ -98,8 +95,8 @@ let startFloor=Math.round(a.f);if(startFloor!==to.f){push(startFloor,19.05,hall)
 function travel(a,dt){let amount=dt*(6+rate*1.45);while(a.route.length&&amount>0){let p=a.route[0],dx=p.x-a.x,dy=p.y-a.y,df=p.f-a.f,dist=Math.hypot(dx,dy,df*5);if(dist<amount){a.x=p.x;a.y=p.y;a.f=p.f;a.route.shift();amount-=dist;}else{a.x+=dx*amount/dist;a.y+=dy*amount/dist;a.f+=df*amount/dist;amount=0;}}a.moving=a.route.length>0;if(!a.moving)a.room=a.target;a.phase+=dt*(a.moving?14:4);}
 function setWork(t){current=t;work=t;routeTo(robot,t.room);lastEvent=t.id+':'+t.title;writeLog((t.k==='charge'?'Docking: ':t.k==='alert'?'Priority: ':'Started: ')+t.title,t.k);}
 function triggerCare(manual=false){if(alert)return;const isBaby=(day+Math.floor(minute/60))%2===0;const room=isBaby?'baby':'grandma';if(current?.k==='meal')writeLog('Cooking paused; appliances put in safe state.');if(current?.k==='quiet'||current?.k==='flex')queueMiss(current);alert={until:absolute+18,suspended:current,task:{id:'alert'+absolute,k:'alert',room,title:isBaby?'Baby care alert':'Grandmother assistance alert',desc:'Notify the responsible human caregiver; attend and assess the need before resuming the schedule.',start:minute,end:minute+18}};setWork(alert.task);if(manual&&!playing){playing=true;$('play').textContent='Ⅱ Pause';$('liveStatus').textContent='Autoplay running';} }
-function updateState(next, jump=false){let previousDay=day,prev=minute;absolute=next;day=Math.floor(absolute/1440);minute=((absolute%1440)+1440)%1440;if(day!==previousDay||jump){schedule=plan(day);done=new Set();if(!jump){laundry+=1;meds=Math.max(0,meds-1);writeLog('New day: '+DAYS[weekdayIndex(day)]);}lastBlock=-1;lastEvent='';if(jump){alert=null;current=null;carry=[];foldQueue=[];grocery=72;laundry=2;meds=7;battery=100;for(let t of schedule){if(t.end<=minute&&t.k!=='charge'&&t.k!=='standby'&&!t.optional){done.add(t.id);effect(t);}} // deterministic reconstructed inventory and battery
-let b=100;for(let t of schedule){let len=Math.max(0,Math.min(minute,t.end)-t.start);if(t.k==='charge'||t.k==='standby')b=Math.min(100,b+len*.51);else b=Math.max(8,b-len*.19);}battery=b;}}
+function updateState(next, jump=false){let previousDay=day,prev=minute;absolute=next;day=Math.floor(absolute/1440);minute=((absolute%1440)+1440)%1440;if(day!==previousDay||jump){schedule=plan(day);done=new Set();if(!jump){if([0,1,3,4].includes(weekdayIndex(day)))laundry+=1;meds=Math.max(0,meds-1);writeLog('New day: '+DAYS[weekdayIndex(day)]);}lastBlock=-1;lastEvent='';if(jump){alert=null;current=null;carry=[];foldQueue=[];grocery=72;laundry=2;meds=7;battery=100;for(let t of schedule){if(t.end<=minute&&t.k!=='charge'&&t.k!=='standby'&&!t.optional){done.add(t.id);effect(t);}} // deterministic reconstructed inventory and battery
+let b=100;for(let t of schedule){let len=Math.max(0,Math.min(minute,t.end)-t.start);if(t.k==='charge')b=Math.min(100,b+len*.51);else b=Math.max(8,b-len*(t.k==='standby'?.035:.19));}battery=b;}}
 let t=taskAt(minute);if(alert&&absolute>=alert.until){let suspended=alert.suspended;alert=null;writeLog('Care alert resolved; caregiver notified.');if(suspended&&suspended.id===t.id){if(carry.some(x=>x.id===suspended.id))carry=carry.filter(x=>x.id!==suspended.id);writeLog('Resuming: '+t.title);}lastEvent='';}
 if(!alert&&!jump&&day===previousDay&&current&&current.id!==t.id&&current.k!=='alert'){complete(current);}
 if(!jump&&!alert&&day!==previousDay&&current&&current.k!=='alert')complete(current);
@@ -108,7 +105,7 @@ if(alert)t=alert.task;
 let key=t.id+':'+t.title;if(key!==lastEvent||!current){setWork(t);}
 if(jump){let r=roomOf(t.room);robot.x=r.p[0];robot.y=r.p[1];robot.f=r.f;robot.room=t.room;robot.target=t.room;robot.route=[];robot.moving=false;}
 }
-function tick(n){for(let i=0;i<n;i++){let isDocked=robot.room==='dock'&&!robot.moving;if(current?.room==='dock'&&isDocked)battery=clamp(battery+.55,0,100);else battery=clamp(battery-(current?.k==='standby'?.035:.19),8,100);updateState(absolute+1);}}
+function tick(n){for(let i=0;i<n;i++){let isDocked=robot.room==='dock'&&!robot.moving;if(current?.k==='charge'&&isDocked)battery=clamp(battery+.55,0,100);else battery=clamp(battery-(current?.k==='standby'?.035:.19),8,100);updateState(absolute+1);}}
 function jumpTo(d,m){logs=[];scheduleDay=null;acc=0;updateState(d*1440+m,true);writeLog('Simulation seek');actors.forEach(a=>{let {r}=familyAt(a,minute,day);a.visible=r!=='away';if(a.visible){let rr=roomOf(r);a.x=rr.p[0];a.y=rr.p[1];a.f=rr.f;a.room=r;a.target=r;a.route=[];a.moving=false;}});show=String(Math.round(robot.f));renderUI(true);}
 const cat=x=>categoryNames[x]||x;
 const PPL=[{id:'dad',n:'Father',color:'#5078af',initial:'F',height:1.04},{id:'mom',n:'Mother',color:'#c77994',initial:'M',height:1},{id:'son1',n:'Older son',color:'#b88a3e',initial:'10',height:.78},{id:'son2',n:'Younger son',color:'#769fc3',initial:'7',height:.70},{id:'baby',n:'Baby',color:'#db91b2',initial:'B',height:.4},{id:'grandma',n:'Grandmother',color:'#9886b3',initial:'G',height:.9}];
@@ -116,48 +113,40 @@ function familyAt(p,m,d){
 const w=weekdayIndex(d)>=5;
 let r=p.id==='dad'||p.id==='mom'?'parents':p.id.startsWith('son')?'sons':p.id,status='Sleeping';
 if(p.id==='dad'||p.id==='mom'){
- if(m>=360&&m<420){r='dining';status='Breakfast';}
- else if(m>=420&&m<1020&&!w){r='away';status='At work';}
- else if(m>=420&&m<1080){r=w?'living':'entry';status=w?'At home':'Returning home';}
+ if(m>=405&&m<435){r='dining';status='Breakfast';}
+ else if(m>=435&&m<1020&&!w){r='away';status='At work';}
+ else if(m>=435&&m<1080){r=w?'living':'entry';status=w?'At home':'Returning home';}
  else if(m>=1080&&m<1200){r='dining';status='Dinner / family';}
  else if(m>=1200&&m<1320){r='living';status='Care / family time';}
 }else if(p.id.startsWith('son')){
- if(m>=360&&m<405){r='dining';status='Breakfast';}
- else if(m>=405&&m<900&&!w){r='away';status='At school';}
- else if(m>=405&&m<1080){r='family';status=w?'Playing / reading':'Home from school';}
+ if(m>=405&&m<435){r='dining';status='Breakfast';}
+ else if(m>=435&&m<900&&!w){r='away';status='At school';}
+ else if(m>=435&&m<1080){r='family';status=w?'Playing / reading':'Home from school';}
  else if(m>=1080&&m<1200){r='dining';status='Dinner / family';}
  else if(m>=1200&&m<1260){r='family';status='Independent study / free time';}
  else if(m>=1260&&m<1320){r='sons';status='Bedtime routine';}
 }else if(p.id==='baby'){
- if(m>=120&&m<240){r='baby';status='Sleeping / quiet care check';}
- else if(m>=360&&m<480){r='baby';status='Morning care with caregiver';}
- else if(m>=480&&m<580){r='baby';status='Morning feeding / hygiene / supervised play';}
- else if(m>=580&&m<653){r='baby';status='Napping / supervised';}
- else if(m>=653&&m<674){r='dining';status='Lunch / feeding';}
- else if(m>=674&&m<795){r='baby';status='Napping / supervised';}
- else if(m>=795&&m<810){r=w?'baby':'family';status=w?'Resting / supervised':'With caregiver';}
- else if(m>=810&&m<960){r='baby';status='Resting / supervised';}
- else if(m>=960&&m<990){r='baby';status='Afternoon feeding / diaper check';}
- else if(m>=990&&m<1050){r='baby';status='Supervised play / comfort';}
- else if(m>=1050&&m<1138){r='living';status='Family time';}
- else if(m>=1138&&m<1200){r='dining';status='Evening meal / feeding';}
- else if(m>=1200&&m<1225){r='baby';status='Bedtime hygiene / settling';}
+ if(m>=240&&m<360){r='baby';status='Early caregiver support / hygiene';}
+ else if(m>=405&&m<435){r='dining';status='Breakfast with caregiver';}
+ else if(m>=600&&m<630){r='baby';status='Hygiene and comfort';}
+ else if(m>=660&&m<690){r='dining';status='Lunch / feeding';}
+ else if(m>=756&&m<774&&weekdayIndex(d)!==5){r='family';status='With caregiver while room is cleaned';}
+ else if(m>=960&&m<1050){r='baby';status='Afternoon care / play';}
+ else if(m>=1080&&m<1200){r='dining';status='Family dinner with caregiver';}
+ else if(m>=1320&&m<1440){r='baby';status='Sleeping / quiet caregiver check';}
 }else{
- if(m>=120&&m<240){r='grandma';status='Sleeping / quiet care check';}
- else if(m>=360&&m<420){r='dining';status='Breakfast with caregiver';}
- else if(m>=420&&m<600){r='grandma';status='Morning care / companionship';}
- else if(m>=600&&m<720){r='dining';status='Lunch with caregiver';}
- else if(m>=720&&m<810){r='grandma';status='Resting / supervised';}
- else if(m>=810&&m<825){r=w?'grandma':'living';status=w?'Resting / supervised':'With caregiver';}
- else if(m>=825&&m<960){r='grandma';status='Resting / supervised';}
+ if(m>=240&&m<360){r='grandma';status='Early caregiver support / hygiene';}
+ else if(m>=405&&m<435){r='dining';status='Breakfast with caregiver';}
+ else if(m>=630&&m<660){r='grandma';status='Hygiene and companionship';}
+ else if(m>=690&&m<720){r='dining';status='Lunch with caregiver';}
+ else if(m>=774&&m<792&&weekdayIndex(d)!==5){r='living';status='With caregiver while room is cleaned';}
  else if(m>=960&&m<1080){r='grandma';status='Afternoon care / companionship';}
- else if(m>=1080&&m<1160){r='living';status='Family time';}
- else if(m>=1160&&m<1200){r='dining';status='Dinner with family';}
- else if(m>=1200&&m<1320){r='grandma';status='Evening care / rest';}
+ else if(m>=1080&&m<1200){r='dining';status='Family dinner with caregiver';}
+ else if(m>=1320&&m<1440){r='grandma';status='Sleeping / quiet caregiver check';}
 }return {r,status};}
 const actors=PPL.map(p=>{let r=roomOf(familyAt(p,minute,0).r);return {...p,x:r.p[0],y:r.p[1],f:r.f,room:familyAt(p,minute,0).r,target:familyAt(p,minute,0).r,route:[],phase:0,moving:false,visible:true};});
 function updateActors(dt){actors.forEach((a,i)=>{let {r,status}=familyAt(a,minute,day);a.status=status;if(r==='away'){a.visible=false;return;}if(!a.visible){a.visible=true;a.room='entry';a.x=19.1;a.y=9.5;a.f=0;a.target='entry';}if(r!==a.target){routeTo(a,r);let p=a.route.at(-1);if(p){p.x+=(i%3-1)*.9;p.y+=(Math.floor(i/3)-.5)*.6;}}travel(a,dt);});}
-let scheduleDay=null, lastScheduleKey='', lastRenderTask='', acc=0;
+let scheduleDay=null, lastScheduleKey='', lastRenderTask='', acc=0; const expandedBlocks=new Set();
 const countTask=t=>t.k!=='charge'&&t.k!=='standby'&&!t.optional;
 function renderDaySchedule(force=false){
   const viewed=scheduleDay===null?day:scheduleDay, live=viewed===day;
@@ -166,11 +155,12 @@ function renderDaySchedule(force=false){
   $('scheduleDate').textContent=info.day+' · '+info.date;
   $('liveDay').hidden=scheduleDay===null;$('goDay').hidden=live;
   const list=live?schedule:plan(viewed);
-  $('dailySchedule').innerHTML=BLOCKS.map(b=>{
-    const items=list.filter(t=>t.start>=b.h*60&&t.start<(b.h+2)*60), selected=live&&Math.floor(minute/120)===b.h/2;
-    const title=b.k==='flex'?FLEX[weekdayIndex(viewed)]:b.k==='quiet'?QUIET[weekdayIndex(viewed)]:b.name;
-    return '<section class="schedule-block'+(selected?' now':'')+'" style="--block-color:'+C[b.k]+'"><div class="schedule-head"><span class="hours">'+fmt(b.h*60,false)+' – '+fmt((b.h+2)*60,false)+'</span><strong>'+escapeHtml(title)+'</strong>'+(selected?'<span class="now-tag">NOW</span>':'')+'</div><div class="schedule-actions">'+items.map(t=>'<div class="schedule-action'+(live&&t.id===active?' current-action':'')+'"><span>'+fmt(t.start,false)+'–'+fmt(t.end,false)+'</span><span>'+escapeHtml(t.title)+'</span><small>'+escapeHtml(roomOf(t.room).n)+'</small>'+(live&&done.has(t.id)?'<i aria-label="Completed">✓</i>':'')+'</div>').join('')+'</div></section>';
+  $('dailySchedule').innerHTML=BLOCKS.slice(2).concat(BLOCKS.slice(0,2)).map(base=>{
+    const b=blockFor(base,viewed), items=list.filter(t=>t.start>=b.h*60&&t.start<(b.h+2)*60),selected=live&&Math.floor(minute/120)===b.h/2,open=expandedBlocks.has(b.h);
+    return '<section class="schedule-block'+(selected?' now':'')+'" style="--block-color:'+C[b.k]+'"><button class="schedule-head session-toggle" data-hour="'+b.h+'" aria-expanded="'+open+'"><span class="hours">'+fmt(b.h*60,false)+' – '+fmt((b.h+2)*60,false)+'</span><strong>'+escapeHtml(b.name)+'</strong><span class="session-state">'+(selected?'<span class="now-tag">NOW</span> ':'')+(open?'−':'+')+'</span></button>'+(open?'<div class="schedule-actions">'+items.map(t=>'<div class="schedule-action'+(live&&t.id===active?' current-action':'')+'"><span>'+fmt(t.start,false)+'–'+fmt(t.end,false)+'</span><span>'+escapeHtml(t.title)+'</span><small>'+escapeHtml(roomOf(t.room).n)+'</small>'+(live&&done.has(t.id)?'<i aria-label="Completed">✓</i>':'')+'</div>').join('')+'</div>':'')+'</section>';
   }).join('');
+  $('dailySchedule').querySelectorAll('.session-toggle').forEach(button=>button.onclick=()=>{const h=Number(button.dataset.hour);if(expandedBlocks.has(h))expandedBlocks.delete(h);else expandedBlocks.add(h);renderDaySchedule(true);});
+
 }
 function renderUI(force=false){
   if(!current)return;const k=current.k, atStairs=Math.abs(robot.f-Math.round(robot.f))>.005;
@@ -272,11 +262,11 @@ if(current?.effect==='delivery'&&show!=='1'){let q=project(19.15,10.0,.12,0);ctx
 // Live map always follows the android. Day navigation only browses the fixed schedule.
 $('play').onclick=()=>{playing=!playing;$('play').textContent=playing?'Ⅱ Pause':'▶ Play';renderUI(true);};
 $('speed').onchange=e=>{rate=Number(e.target.value);};
-$('restart').onclick=()=>{jumpTo(0,120);playing=true;$('play').textContent='Ⅱ Pause';};
+$('restart').onclick=()=>{jumpTo(0,240);playing=true;$('play').textContent='Ⅱ Pause';};
 $('prevDay').onclick=()=>{scheduleDay=(scheduleDay===null?day:scheduleDay)-1;renderDaySchedule(true);};
 $('nextDay').onclick=()=>{scheduleDay=(scheduleDay===null?day:scheduleDay)+1;renderDaySchedule(true);};
 $('liveDay').onclick=()=>{scheduleDay=null;renderDaySchedule(true);};
-$('goDay').onclick=()=>{if(scheduleDay!==null){jumpTo(scheduleDay,120);playing=true;$('play').textContent='Ⅱ Pause';}};
+$('goDay').onclick=()=>{if(scheduleDay!==null){jumpTo(scheduleDay,240);playing=true;$('play').textContent='Ⅱ Pause';}};
 $('interrupt').onclick=()=>{triggerCare(true);renderUI(true);};
 $('rotate').onclick=()=>{angle+=Math.PI/4;};
 $('minus').onclick=()=>{zoom=clamp(zoom-.1,.65,1.6);};
