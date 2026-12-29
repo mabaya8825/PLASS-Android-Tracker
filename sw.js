@@ -1,4 +1,4 @@
-const CACHE='plass-android-tracker-v4';
+const CACHE='plass-android-tracker-v5';
 const ROOT=new URL('./',self.location.href);
 const FILES=['./','./index.html','./manifest.json','./icon-192.png','./icon-512.png','./icon-maskable.png'];
 self.addEventListener('install',e=>e.waitUntil(caches.open(CACHE).then(c=>c.addAll(FILES)).then(()=>self.skipWaiting())));
