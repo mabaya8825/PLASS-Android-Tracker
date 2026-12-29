@@ -11,7 +11,7 @@
 const $=id=>document.getElementById(id), DAYS=['Monday','Tuesday','Wednesday','Thursday','Friday','Saturday','Sunday'], C={meal:'#cf8532',care:'#8a68b8',flex:'#437fb8',quiet:'#868ca2',charge:'#1e9976',standby:'#af6570',alert:'#cc5c68'};
 const categoryNames={meal:'Meals / cooking',care:'Caregiving / hygiene',flex:'Flexible household operations',quiet:'Quiet household tasks',charge:'Charging / self-maintenance',standby:'Standby / monitoring',alert:'Priority care alert'};
 const BLOCKS=[{h:0,k:'standby',name:'Standby / monitoring'},{h:2,k:'charge',name:'Charging / self-maintenance'},{h:4,k:'care',name:'Caregiving / hygiene'},{h:6,k:'meal',name:'Meals / food'},{h:8,k:'charge',name:'Charging / self-maintenance'},{h:10,k:'care',name:'Caregiving / hygiene'},{h:12,k:'flex',name:'Cleanup'},{h:14,k:'charge',name:'Charging / self-maintenance'},{h:16,k:'care',name:'Caregiving / hygiene'},{h:18,k:'meal',name:'Meals / food'},{h:20,k:'charge',name:'Charging / self-maintenance'},{h:22,k:'care',name:'Caregiving / hygiene'}];
-function blockFor(b,d){const wd=weekdayIndex(d);if(wd===5&&(b.h===12||b.h===18))return {...b,k:'flex',name:'Laundry / folding'};if(wd===6&&b.h===12)return {...b,k:'flex',name:'Cleaning'};if(wd===6&&b.h===18)return {...b,k:'flex',name:'Inventory / restocking'};return b;}
+function blockFor(b,d){const wd=weekdayIndex(d);if(wd===5&&(b.h===12||b.h===18))return {...b,k:'flex',name:'Laundry / folding'+(b.h===12&&weekendOuting(d,780)?' / bedrooms':'')};if(wd===6&&b.h===12)return {...b,k:'flex',name:'Shared-space cleaning'+(weekendOuting(d,780)?' / bedrooms':'')};if(wd<5&&b.h===12)return {...b,k:'flex',name:'Bathrooms / shared spaces'};if(wd===6&&b.h===18)return {...b,k:'flex',name:'Inventory / restocking'};return b;}
 const today=new Date(), BASE_MONDAY=Date.UTC(today.getFullYear(),today.getMonth(),today.getDate()-((today.getDay()+6)%7));
 const weekdayIndex=d=>((d%7)+7)%7;
 function dateInfo(d){const x=new Date(BASE_MONDAY+d*86400000);return {date:String(x.getUTCMonth()+1).padStart(2,'0')+'/'+String(x.getUTCDate()).padStart(2,'0')+'/'+x.getUTCFullYear(),day:DAYS[weekdayIndex(d)]};}
@@ -60,13 +60,29 @@ T(1350,1380,'care','baby','Baby: bedtime feeding and settling','Assist with feed
 T(1380,1410,'care','grandma','Grandmother: bedtime hygiene','Visit the grandmother for caregiver-directed hygiene and bedtime care if awake and needed.',{privacy:true}),
 T(1410,1440,'care','grandma','Grandmother: feeding / comfort and handover','Provide food or refreshments if appropriate, assist with comfort as needed, and hand over to the responsible caregiver.')
 ];
+// Routine cleaning prioritizes bathrooms and shared areas. Only clean private
+// parents/sons bedrooms during a confirmed weekend outing.
+const bedroomsWhenOut=weekend&&!!weekendOuting(day,720)&&!!weekendOuting(day,839);
 const clean=[
-T(720,738,'flex','parents','Clean parents’ room','Make the bed, dust and tidy.'),
-T(738,756,'flex','sons','Clean sons’ room','Tidy both beds and put study materials away before school ends.'),
-T(756,774,'flex','baby','Refresh baby’s room','Clean and organize the room while the baby is with the caregiver.'),
-T(774,792,'flex','grandma','Refresh grandmother’s room','Clean the space around grandmother’s bed with her consent while she remains comfortably in bed.'),
-T(792,816,'flex','bath2','Clean bathrooms','Wipe accessible surfaces and exchange towels.'),
-T(816,840,'flex','kitchen','Kitchen and common-area cleanup','Wash dishes, wipe surfaces and restore shared items.')
+ T(720,744,'flex','bath2','Clean upstairs bathroom 2','Disinfect frequently touched surfaces, clean toilet and sink, and replenish supplies.'),
+ T(744,768,'flex','bath1','Clean upstairs bathroom 1','Clean the toilet, sink and accessible surfaces; replace used towels.'),
+ T(768,780,'flex','toilet','Clean downstairs toilet','Clean the toilet and sink and replenish soap and paper.'),
+ T(780,798,'flex','kitchen','Clean kitchen','Wash dishes, wipe counters and clean food-preparation surfaces.'),
+ T(798,808,'flex','dining','Clean dining room','Wipe the dining table, chairs and surrounding floor.'),
+ T(808,819,'flex','family','Clean family room','Tidy the TV area, couch and shared surfaces.'),
+ T(819,830,'flex','living','Clean receiving room','Tidy guest seating, coffee table and bookshelves.'),
+ T(830,840,'flex','laundry','Clean laundry and utility area','Wipe machines, clean shared surfaces and organize supplies.')
+];
+const sundayOutingClean=[
+ T(720,735,'flex','bath2','Clean upstairs bathroom 2','Clean and replenish the bathroom.'),
+ T(735,750,'flex','bath1','Clean upstairs bathroom 1','Clean and replenish the bathroom.'),
+ T(750,760,'flex','toilet','Clean downstairs toilet','Clean toilet and sink.'),
+ T(760,775,'flex','kitchen','Clean kitchen','Clean dishes and counters.'),
+ T(775,785,'flex','dining','Clean dining room','Wipe the table and surrounding areas.'),
+ T(785,795,'flex','family','Clean family room','Tidy shared seating and television area.'),
+ T(795,805,'flex','living','Clean receiving room','Tidy guest seating and bookshelves.'),
+ T(805,822,'flex','parents','Clean parents’ room','Make the bed, dust and tidy while the parents are out.'),
+ T(822,840,'flex','sons','Clean sons’ room','Make both beds, dust and organize study areas while the boys are out.')
 ];
 const dinner=[
 T(1080,1155,'meal','kitchen','Cook dinner','Prepare the evening family meal and set aside appropriate portions.'),
@@ -74,6 +90,14 @@ T(1155,1170,'meal','dining','Set the dinner table','Set the places and portion t
 T(1170,1200,'meal','dining','Serve family dinner','Serve dinner to the family at 7:30 PM. Grandmother receives meals in her own room as part of her care.',{effect:'meal'})
 ];
 function laundryBlock(start,second){
+if(!second&&bedroomsWhenOut)return [
+ T(start,start+20,'flex','laundry','Sort and start family laundry','Sort clothes and linens and begin washing.',{effect:'wash',loads:2}),
+ T(start+20,start+35,'flex','parents','Clean parents’ room during wash cycle','Make the bed and tidy while the parents are out and the washing machine runs.'),
+ T(start+35,start+50,'flex','sons','Clean sons’ room during wash cycle','Make both beds and tidy while the boys are out and the washing machine runs.'),
+ T(start+50,start+70,'flex','laundry','Transfer laundry and begin drying','Transfer washed clothes to the dryer and monitor the next load.'),
+ T(start+70,start+95,'flex','laundry','Dry and fold clothes','Fold clean dry clothes while remaining loads dry.',{effect:'fold',loads:1}),
+ T(start+95,start+120,'flex','laundry','Fold and put away clothes','Finish folding dry clothes and organize them for the family.',{effect:'fold',loads:1})
+];
 return [
  T(start,start+20,'flex','laundry',second?'Sort remaining laundry':'Sort and start family laundry','Sort clothes or linens and begin a wash.',{effect:'wash',loads:2}),
  T(start+20,start+60,'flex','laundry','Wash and transfer laundry','Monitor the wash cycle; transfer completed loads to drying and start the next load as needed.'),
@@ -87,7 +111,7 @@ T(1130,1160,'flex','kitchen','Restock fridge and pantry','Organize the delivered
 T(1160,1185,'flex','grandma','Medicine and care supplies inventory','Check sealed medication and care-supply stock with the caregiver; flag items needing replenishment.',{effect:'meds'}),
 T(1185,1200,'flex','family','Household inventory and weekly plan','Review supplies and note needed purchases for next week.')
 ];
-return tasks.concat(wd===5?laundryBlock(720,false):clean,wd===5?laundryBlock(1080,true):wd===6?inventory:dinner).sort((a,b)=>a.start-b.start).map((x,i)=>({...x,id:i}));
+return tasks.concat(wd===5?laundryBlock(720,false):wd===6&&bedroomsWhenOut?sundayOutingClean:clean,wd===5?laundryBlock(1080,true):wd===6?inventory:dinner).sort((a,b)=>a.start-b.start).map((x,i)=>({...x,id:i}));
 }
 function fmt(min,ampm=true){min=((Math.floor(min)%1440)+1440)%1440;let h=Math.floor(min/60),m=String(min%60).padStart(2,'0');return ampm?`${h%12||12}:${m} ${h<12?'AM':'PM'}`:`${String(h).padStart(2,'0')}:${m}`;}
 function weekRow(b){return [fmt(b.h*60)+'–'+fmt((b.h+2)*60),...DAYS.map((d,i)=>blockFor(b,i).name)];}
@@ -98,7 +122,7 @@ function writeLog(s,tag=''){logs.unshift({time:fmt(minute),day:DAYS[weekdayIndex
 function escapeHtml(s){return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
 function effect(t){if(t.effect==='meal')grocery=clamp(grocery-5,0,100);if(t.effect==='groceries')grocery=clamp(grocery+65,0,100);if(t.effect==='wash'){const n=Math.min(laundry,t.loads||1);laundry-=n;for(let i=0;i<n;i++)foldQueue.push('Clean clothes / towels');}if(t.effect==='fold'){for(let i=0;i<(t.loads||1)&&foldQueue.length;i++)foldQueue.shift();}if(t.effect==='meds')meds+=7;}
 function taskAt(m){let t=schedule.find(t=>m>=t.start&&m<t.end)||schedule[0];if(t.optional&&!foldQueue.length&&!carry.length)return {...t,k:'standby',room:'dock',title:'Early docking / standby',desc:'No outstanding quiet work; android is available at the dock.'};if(t.optional&&carry.length&&!foldQueue.length)return {...t,room:carry[0].room,title:'Finish queued task',desc:carry[0].title,carryTask:true};return t;}
-function queueMiss(t){if(t&&(t.k==='flex'||t.k==='quiet')&&!carry.some(x=>x.title===t.title)){carry.push(t);writeLog('Deferred: '+t.title+' · moved to quiet queue.');}}
+function queueMiss(t){if(t&&['parents','sons'].includes(t.room)){writeLog('Interrupted bedroom cleaning: '+t.title+' · resume during this outing if time permits; otherwise wait for the next weekend outing.');return;}if(t&&(t.k==='flex'||t.k==='quiet')&&!carry.some(x=>x.title===t.title)){carry.push(t);writeLog('Deferred: '+t.title+' · moved to quiet queue.');}}
 function complete(t){if(!t||done.has(t.id)||(!t.optional&&carry.some(c=>c.id===t.id&&c.title===t.title)))return;if(t.k!=='charge'&&t.k!=='standby'){done.add(t.id);effect(t);if(t.carryTask&&carry.length){let c=carry.shift();effect(c);writeLog('Completed deferred: '+c.title);}writeLog('Completed: '+t.title);}}
 function routeTo(a,room){if(a.target===room&&a.route.length)return;if(a.room===room&&!a.moving)return;const to=roomOf(room),from=roomOf(a.room),dest={f:to.f,x:to.p[0],y:to.p[1]},path=[];const hall=5.28;const push=(f,x,y)=>{let prev=path.at(-1)||a;if(Math.abs(prev.x-x)+Math.abs(prev.y-y)+Math.abs(prev.f-f)>.05)path.push({f,x,y});};
 if(a.moving){let nearest=Math.round(a.f);if(Math.abs(a.f-nearest)>.005){push(nearest,19.05,1.1);}push(nearest,a.x,hall);}else if(a.room==='dock'||a.room==='laundry'){push(a.f,3.2,3.78);push(a.f,2.75,hall);}else if(a.room==='entry'){push(a.f,19.05,hall);}else{push(a.f,from.p[0],hall);}
@@ -198,7 +222,6 @@ if(parent||son){
  else if(m>=390&&m<430){r='dining';status='Breakfast with caregiver';}
  else if(m>=600&&m<630){r='baby';status='Hygiene and comfort';}
  else if(m>=630&&m<660){r='baby';status='Lunch / feeding in baby’s room';}
- else if(m>=756&&m<774&&weekdayIndex(d)!==5){r='family';status='With caregiver while room is cleaned';}
  else if(m>=960&&m<1050){r='baby';status='Afternoon care / play';}
  else if(m>=1170&&m<1200){r='dining';status='Family dinner with caregiver';}
  else if(m>=1320&&m<1440){r='baby';status='Sleeping / quiet caregiver check';}
