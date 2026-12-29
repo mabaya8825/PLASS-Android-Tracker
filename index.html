@@ -41,9 +41,9 @@ T(270,300,'care','baby','Baby: feeding and comfort','Assist with the baby’s fe
 T(300,330,'care','grandma','Grandmother: morning hygiene','Visit grandmother’s room to help with personal hygiene and dressing when she is awake and consents.',{privacy:true}),
 T(330,360,'care','grandma','Grandmother: feeding and morning support','Assist with her meal or refreshments as needed and support a calm morning routine.'),
 T(360,385,'meal','kitchen','Cook breakfast','Prepare breakfast for the household.'),
-T(385,405,'meal','kitchen',weekend?'Portion breakfast and prepare ingredients':'Pack school and work lunches','Set out meals for the family and prepare ingredients for later meals.'),
-T(405,435,'meal','dining','Serve breakfast','Serve breakfast and assist the designated caregiver with the baby and grandmother.',{effect:'meal'}),
-T(435,480,'meal','kitchen',weekend?'Prepare lunch and make-ahead dinner':'Prepare lunch and dinner ingredients','Prepare and safely store lunch'+(weekend?' and dinner portions so the family can reheat them later during the laundry or inventory session.':'; portion ingredients for the evening meal.') ),
+T(385,390,'meal','kitchen','Set out breakfast','Finish portioning breakfast for the family.'),
+T(390,430,'meal','dining','Serve breakfast','Serve breakfast to the family at 6:30 AM and assist the baby’s caregiver as needed. Grandmother receives meals in bed during her care sessions.',{effect:'meal'}),
+T(430,480,'meal','kitchen',weekend?'Prepare lunch and make-ahead dinner':'Pack lunches and prepare dinner ingredients','Prepare and safely store lunch'+(weekend?' and dinner portions so the family can reheat them later during the laundry or inventory session.':'; make packed school and work lunches and portion ingredients for dinner.')),
 charge(480,'Morning charging / self-maintenance'),
 T(600,630,'care','baby','Baby: diaper and hygiene','Visit the baby’s room to assist the caregiver with changing, washing and comfort.',{privacy:true}),
 T(630,660,'care','baby','Baby: lunch and feeding','Serve the prepared meal in the baby’s room and assist the caregiver with feeding.'),
@@ -64,14 +64,14 @@ const clean=[
 T(720,738,'flex','parents','Clean parents’ room','Make the bed, dust and tidy.'),
 T(738,756,'flex','sons','Clean sons’ room','Tidy both beds and put study materials away before school ends.'),
 T(756,774,'flex','baby','Refresh baby’s room','Clean and organize the room while the baby is with the caregiver.'),
-T(774,792,'flex','grandma','Refresh grandmother’s room','Clean and organize with her consent while she is with the caregiver.'),
+T(774,792,'flex','grandma','Refresh grandmother’s room','Clean the space around grandmother’s bed with her consent while she remains comfortably in bed.'),
 T(792,816,'flex','bath2','Clean bathrooms','Wipe accessible surfaces and exchange towels.'),
 T(816,840,'flex','kitchen','Kitchen and common-area cleanup','Wash dishes, wipe surfaces and restore shared items.')
 ];
 const dinner=[
-T(1080,1135,'meal','kitchen','Cook dinner','Prepare the evening family meal.'),
-T(1135,1160,'meal','dining','Baby: evening meal','Assist the responsible caregiver with the baby’s evening food.'),
-T(1160,1200,'meal','dining','Serve family dinner','Serve the family and support grandmother’s meal.',{effect:'meal'})
+T(1080,1155,'meal','kitchen','Cook dinner','Prepare the evening family meal and set aside appropriate portions.'),
+T(1155,1170,'meal','dining','Set the dinner table','Set the places and portion the cooked dishes before the family sits.'),
+T(1170,1200,'meal','dining','Serve family dinner','Serve dinner to the family at 7:30 PM. Grandmother receives meals in her own room as part of her care.',{effect:'meal'})
 ];
 function laundryBlock(start,second){
 return [
@@ -108,6 +108,7 @@ function setWork(t){current=t;work=t;routeTo(robot,t.room);lastEvent=t.id+':'+t.
 function triggerCare(resident,manual=false){
  if(alert)return false;
  const baby=resident==='baby', person=PPL.find(p=>p.id===resident), location=familyAt(person,minute,day).r;
+ if(location==='away'){if(manual)writeLog('Baby is out with the parents; no home-camera dispatch.');return false;}
  const zone=cameraIds.has(location)?location:resident;
  if(current?.privacy&&current.room===zone&&!manual)return false;
  if(current?.k==='meal')writeLog('Cooking paused; appliances placed in a safe state.');
@@ -137,7 +138,7 @@ let key=t.id+':'+t.title;if(key!==lastEvent||!current){setWork(t);}
 if(jump){let r=roomOf(t.room);robot.x=r.p[0];robot.y=r.p[1];robot.f=r.f;robot.room=t.room;robot.target=t.room;robot.route=[];robot.moving=false;}
 }
 function tick(n){for(let i=0;i<n;i++){let isDocked=robot.room==='dock'&&!robot.moving;if(current?.k==='charge'&&isDocked)battery=clamp(battery+.55,0,100);else battery=clamp(battery-(current?.k==='standby'?.035:.19),8,100);updateState(absolute+1);const detected=simulatedCameraEvent(day,minute);if(detected&&!alert)triggerCare(detected);}}
-function jumpTo(d,m){logs=[];scheduleDay=null;acc=0;updateState(d*1440+m,true);writeLog('Simulation seek');actors.forEach((a,i)=>{let state=familyAt(a,minute,day),r=state.r;a.visible=r!=='away';a.seat=state.seat||null;a.seatTarget=state.seat?state.seat.id+':'+r:null;if(a.visible){Object.assign(a,actorPosition(a,state,i));a.room=r;a.target=r;a.route=[];a.moving=false;}});show=String(Math.round(robot.f));renderUI(true);}
+function jumpTo(d,m){logs=[];scheduleDay=null;acc=0;updateState(d*1440+m,true);writeLog('Simulation seek');actors.forEach((a,i)=>{let state=familyAt(a,minute,day),r=state.r;a.visible=r!=='away';a.bed=state.bed;a.seat=state.seat||null;a.seatTarget=state.seat?state.seat.id+':'+r:null;if(a.visible){Object.assign(a,actorPosition(a,state,i));a.room=r;a.target=r;a.route=[];a.moving=false;}});show=String(Math.round(robot.f));renderUI(true);}
 const cat=x=>categoryNames[x]||x;
 // Seat centers and facing directions are shared by the furniture and the occupants.
 const DINING_TABLE={x:13.10,y:1.34,w:3.10,d:1.36,z:.80};
@@ -152,52 +153,64 @@ const DINING_SEATS=[
 const FAMILY_COUCH={x:5.84,y:9.34,w:3.46,d:1.09,face:'north',z:.47};
 const TV_TARGET={x:6.83,y:6.82};
 const TV_SEATS=['dad','mom','son1','son2'].map((id,i)=>({id,x:FAMILY_COUCH.x+.58+i*.77,y:FAMILY_COUCH.y+.48,face:'north',z:FAMILY_COUCH.z,look:TV_TARGET}));
+const HOMEWORK_SEATS=[
+ {id:'dad',x:12.48,y:8.04,face:'east',z:.47},
+ {id:'son1',x:12.48,y:9.29,face:'east',z:.47,study:true},
+ {id:'mom',x:16.87,y:8.04,face:'west',z:.47},
+ {id:'son2',x:16.87,y:9.29,face:'west',z:.47,study:true}
+];
+const GRANDMA_BED={x:12.93,y:8.59,f:1,z:.59};
 const FACINGS={north:[0,-1],south:[0,1],east:[1,0],west:[-1,0]};
-const seatFor=(id,r,status)=>r==='dining'?DINING_SEATS.find(s=>s.id===id):r==='family'&&status==='Watching TV with family'?TV_SEATS.find(s=>s.id===id):null;
+const seatFor=(id,r,status)=>r==='dining'?DINING_SEATS.find(s=>s.id===id):r==='family'&&status==='Watching TV with family'?TV_SEATS.find(s=>s.id===id):r==='living'&&/homework/i.test(status)?HOMEWORK_SEATS.find(s=>s.id===id):null;
 const PPL=[{id:'dad',n:'Father',color:'#5078af',initial:'F',height:1.04},{id:'mom',n:'Mother',color:'#c77994',initial:'M',height:1},{id:'son1',n:'Older son',color:'#b88a3e',initial:'10',height:.78},{id:'son2',n:'Younger son',color:'#769fc3',initial:'7',height:.70},{id:'baby',n:'Baby',color:'#db91b2',initial:'B',height:.4},{id:'grandma',n:'Grandmother',color:'#9886b3',initial:'G',height:.9}];
+function weekendOuting(d,m){
+ const wd=weekdayIndex(d),week=((Math.floor(d/7)%3)+3)%3;
+ // Saturdays alternate a family outing with baby, an outing without baby, and a stay-home day.
+ // Sundays alternate a stay-home day and a shorter outing without baby.
+ if(wd===5&&week!==2&&m>=720&&m<960)return {baby:week===0};
+ if(wd===6&&week===1&&m>=720&&m<840)return {baby:false};
+ return null;
+}
+const MORNING_BATH={dad:[350,365,'bath2'],mom:[365,380,'bath2'],son1:[355,370,'bath1'],son2:[370,385,'bath1']};
+const EVENING_BATH={dad:[1275,1290,'bath2'],mom:[1290,1305,'bath2'],son1:[1260,1275,'bath1'],son2:[1275,1290,'bath1']};
 function familyAt(p,m,d){
-const w=weekdayIndex(d)>=5;
-let r=p.id==='dad'||p.id==='mom'?'parents':p.id.startsWith('son')?'sons':p.id,status='Sleeping';
-if(p.id==='dad'||p.id==='mom'){
- if(m>=405&&m<435){r='dining';status='Breakfast';}
- else if(m>=435&&m<1020&&!w){r='away';status='At work';}
- else if(m>=435&&m<1020){r='family';status='Parent-led household time';}
- else if(m>=1020&&m<1080){r='sons';status='Supervising browser-based schoolwork';}
- else if(m>=1080&&m<1135){r='family';status='Family time before dinner';}
- else if(m>=1135&&m<1200){r='dining';status='Dinner / family';}
- else if(m>=1200&&m<1260){r='family';status='Watching TV with family';}
- else if(m>=1260&&m<1320){r='parents';status='Evening routine';}
-}else if(p.id.startsWith('son')){
- if(m>=405&&m<435){r='dining';status='Breakfast';}
- else if(m>=435&&m<900&&!w){r='away';status='At school';}
- else if(m>=435&&m<1020){r='sons';status=w?'Browser-based learning / personal time':'Independent browser-based schoolwork';}
- else if(m>=1020&&m<1080){r='sons';status='Browser-based schoolwork / parent supervision';}
- else if(m>=1080&&m<1135){r='family';status='Family time before dinner';}
- else if(m>=1135&&m<1200){r='dining';status='Dinner / family';}
- else if(m>=1200&&m<1260){r='family';status='Watching TV with family';}
- else if(m>=1260&&m<1320){r='sons';status='Bedtime routine';}
+const w=weekdayIndex(d)>=5,outing=weekendOuting(d,m),parent=p.id==='dad'||p.id==='mom',son=p.id.startsWith('son');
+let r=parent?'parents':son?'sons':p.id,status='Sleeping',bed=false;
+if(parent||son){
+ const morning=MORNING_BATH[p.id], evening=EVENING_BATH[p.id];
+ if(m>=morning[0]&&m<morning[1]){r=morning[2];status='Morning bathroom routine';}
+ else if(m>=390&&m<430){r='dining';status='Breakfast';}
+ else if(!w&&m>=480&&m<1020){r='away';status=parent?'At work':'At school';}
+ else if(outing){r='away';status='Family outing';}
+ else if(!w&&m>=455&&m<480){r='entry';status='Preparing to leave';}
+ else if(!w&&m>=1020&&m<1035){r='entry';status='Returning home';}
+ else if(m>=1170&&m<1200){r='dining';status='Dinner / family';}
+ else if(!w&&m>=1200&&m<1260){r='living';status=parent?'Helping sons with homework':'Homework with parents';}
+ else if(w&&((m>=600&&m<720)||(m>=1200&&m<1260))){r='family';status='Watching TV with family';}
+ else if(m>=evening[0]&&m<evening[1]){r=evening[2];status='Evening bathroom routine';}
+ else if(w&&m>=430&&m<1170){r='family';status='At home / family activities';}
+ else if(!w&&m>=1035&&m<1170){r=son?'sons':'family';status=son?'Personal time / independent browsing':'At home / family time';}
+ else if((m>=335&&m<390)||(m>=430&&m<455)){status='Getting ready';}
+ else if(m>=1260&&m<1320){status='Bedtime routine';}
 }else if(p.id==='baby'){
- if(m>=240&&m<360){r='baby';status='Early caregiver support / hygiene';}
- else if(m>=405&&m<435){r='dining';status='Breakfast with caregiver';}
+ if(outing?.baby){r='away';status='Out with parents';}
+ else if(m>=240&&m<360){r='baby';status='Early caregiver support / hygiene';}
+ else if(m>=390&&m<430){r='dining';status='Breakfast with caregiver';}
  else if(m>=600&&m<630){r='baby';status='Hygiene and comfort';}
  else if(m>=630&&m<660){r='baby';status='Lunch / feeding in baby’s room';}
  else if(m>=756&&m<774&&weekdayIndex(d)!==5){r='family';status='With caregiver while room is cleaned';}
  else if(m>=960&&m<1050){r='baby';status='Afternoon care / play';}
- else if(m>=1135&&m<1200){r='dining';status='Family dinner with caregiver';}
+ else if(m>=1170&&m<1200){r='dining';status='Family dinner with caregiver';}
  else if(m>=1320&&m<1440){r='baby';status='Sleeping / quiet caregiver check';}
+ else{r='baby';status='Resting / caregiver supervision';}
 }else{
- if(m>=240&&m<360){r='grandma';status='Early caregiver support / hygiene';}
- else if(m>=405&&m<435){r='dining';status='Breakfast with caregiver';}
- else if(m>=660&&m<690){r='grandma';status='Hygiene and companionship';}
- else if(m>=690&&m<720){r='grandma';status='Lunch with caregiver in her room';}
- else if(m>=774&&m<792&&weekdayIndex(d)!==5){r='family';status='With caregiver while room is cleaned';}
- else if(m>=960&&m<1080){r='grandma';status='Afternoon care / companionship';}
- else if(m>=1135&&m<1200){r='dining';status='Family dinner with caregiver';}
- else if(m>=1320&&m<1440){r='grandma';status='Sleeping / quiet caregiver check';}
+ r='grandma';bed=true;status='Resting in bed / caregiver supervision';
+ if((m>=300&&m<360)||(m>=660&&m<720)||(m>=1020&&m<1080)||(m>=1380&&m<1440))status='Bedside caregiving / hygiene and feeding';
+ else if(m<300||m>=1320)status='Sleeping / resting in bed';
 }
-return {r,status,seat:seatFor(p.id,r,status)};}
-function actorPosition(a,state,i){const rr=roomOf(state.r);return state.seat?{x:state.seat.x,y:state.seat.y,f:rr.f}:{x:rr.p[0]+(i%3-1)*.66,y:rr.p[1]+(Math.floor(i/3)-.5)*.5,f:rr.f};}
-const actors=PPL.map((p,i)=>{let state=familyAt(p,minute,0),position=actorPosition(p,state,i);return {...p,...position,room:state.r,target:state.r,route:[],phase:0,moving:false,visible:state.r!=='away',seat:state.seat,seatTarget:state.seat?.id+':'+state.r};});
+return {r,status,bed,seat:seatFor(p.id,r,status)};}
+function actorPosition(a,state,i){const rr=roomOf(state.r);if(state.bed)return {x:GRANDMA_BED.x,y:GRANDMA_BED.y,f:GRANDMA_BED.f};return state.seat?{x:state.seat.x,y:state.seat.y,f:rr.f}:{x:rr.p[0]+(i%3-1)*.66,y:rr.p[1]+(Math.floor(i/3)-.5)*.5,f:rr.f};}
+const actors=PPL.map((p,i)=>{let state=familyAt(p,minute,0),position=actorPosition(p,state,i);return {...p,...position,room:state.r,target:state.r,route:[],phase:0,moving:false,visible:state.r!=='away',bed:state.bed,seat:state.seat,seatTarget:state.seat?state.seat.id+':'+state.r:null};});
 function routeToSeat(a,state,i){
  const dest=actorPosition(a,state,i),r=state.r,seat=state.seat;
  const seatKey=seat?seat.id+':'+r:null;
@@ -216,13 +229,17 @@ function routeToSeat(a,state,i){
     else if(seat.face==='north'){a.route.push({f:0,x:seat.x,y:3.74});}
     else{a.route.push({f:0,x:edge,y:seat.y});}
   }
+ }else if(seat&&r==='living'){
+   if(!same){const last=a.route.at(-1);if(last&&Math.abs(last.x-14.65)<.3)a.route.pop();}
+   const approach=seat.face==='east'?13.17:16.05;
+   a.route.push({f:0,x:14.65,y:7.04},{f:0,x:approach,y:7.04},{f:0,x:approach,y:seat.y});
  }else if(seat&&r==='family'){
    if(!same){const last=a.route.at(-1);if(last&&Math.abs(last.x-8.55)<.3)a.route.pop();}
    a.route.push({f:0,x:9.77,y:6.63},{f:0,x:9.77,y:8.96},{f:0,x:seat.x,y:8.96});
  }
  a.route.push(dest);a.moving=true;
 }
-function updateActors(dt){actors.forEach((a,i)=>{let state=familyAt(a,minute,day),{r,status,seat}=state;a.status=status;
+function updateActors(dt){actors.forEach((a,i)=>{let state=familyAt(a,minute,day),{r,status,seat}=state;a.status=status;a.bed=state.bed;
  if(r==='away'){a.visible=false;a.seat=null;a.seatTarget=null;return;}
  if(!a.visible){a.visible=true;a.room='entry';a.x=19.1;a.y=9.5;a.f=0;a.target='entry';a.route=[];a.moving=false;}
  routeToSeat(a,state,i);travel(a,dt);a.seat=!a.moving&&seat?seat:null;
@@ -249,7 +266,7 @@ function renderCameras(){
  const status=alert?'Alert · '+lastCameraEvent:current?.monitor?'Remote monitoring · 9 camera zones':privateZone?'Camera monitoring · care-room privacy mode':'9 camera zones · monitoring remotely';
  $('cameraStatus').classList.toggle('alert',!!alert);$('cameraStatusText').textContent=status;
  $('cameraSummary').textContent=alert?'Assistance requested':privateZone?'8 monitoring · 1 private':'9 zones online';
- $('interrupt').disabled=!!alert;$('grandmaAlert').disabled=!!alert;
+ $('interrupt').disabled=!!alert||familyAt(PPL.find(p=>p.id==='baby'),minute,day).r==='away';$('grandmaAlert').disabled=!!alert;
  const key=[alert?.zone,privateZone,cameraEvents].join('|');if(key===cameraGridKey)return;cameraGridKey=key;
  $('cameraGrid').innerHTML=CAMERAS.map(([id,name])=>{
  const event=alert?.zone===id,priv=privacyPaused(id);
@@ -414,8 +431,24 @@ function seatedPersonDraw(a){
  for(let side of [-1,1]){const sh=pt(.02,side*.16*h,z+.4*h),el=pt(.13*h,side*.20*h,z+.23*h),hand=pt(.29*h,side*.14*h,z+.20*h);stroke(sh,el,edge,size*.09);stroke(el,hand,'#d5aa89',size*.075);}
  const head=pt(.01,0,z+.58*h);ellipse(head[0],head[1],size*.15,size*.17,'#d5aa89');const hair=pt(-.035*h,0,z+.645*h);ellipse(hair[0],hair[1],size*.15,size*.087,pplHair(a.id));
  const face=pt(.105*h,0,z+.58*h);ellipse(face[0],face[1],Math.max(1,size*.026),Math.max(1,size*.022),'#705d54');
+ if(seat.study){
+  const laptopZ=z+.15*h,back=.23*h,front=.48*h,width=.24*h;
+  poly([pt(back,-width,laptopZ),pt(front,-width,laptopZ),pt(front,width,laptopZ),pt(back,width,laptopZ)],'#a9b8bf','#536970',.5);
+  poly([pt(front,-width,laptopZ),pt(front,width,laptopZ),pt(front-.035*h,width,laptopZ+.28*h),pt(front-.035*h,-width,laptopZ+.28*h)],'#345c6b','#536970',.5);
+ }
+
 }
-function personDraw(a,isRobot=false){if(Math.round(a.f)!==Number(show))return;if(!isRobot&&!a.visible)return;if(!isRobot&&a.seat&&!a.moving){seatedPersonDraw(a);return;}let [x,y]=pointAt(a),s=S*(isRobot?1.08:a.height??1),moving=a.moving,phase=a.phase||0,leg=moving?Math.sin(phase)*s*.11:0,bodyY=y-s*.49,headY=y-s*.92;ellipse(x,y,s*.30,s*.13,'#203b3d31');if(isRobot){ellipse(x,y,s*.53,s*.25,'#13c5b02b');ctx.strokeStyle='#0cae9d';ctx.lineWidth=1.2;ctx.beginPath();ctx.ellipse(x,y,s*.43,s*.20,0,0,Math.PI*2);ctx.stroke();}
+function bedriddenGrandmaDraw(a){
+ const f=1,z=.66, x=GRANDMA_BED.x, y=GRANDMA_BED.y;
+ // A pillow, head, and covered body make the resident visibly reclined in the actual bed.
+ const head=project(x,y-.80,z+.12,f),hair=project(x,y-.88,z+.13,f);
+ ellipse(head[0],head[1],S*.20,S*.145,'#d4ad96');
+ ellipse(hair[0],hair[1],S*.19,S*.10,'#d8d8d7');
+ rect3(f,x-.36,y-.56,.72,1.38,'#b4aacb',z+.055,'#9c91b3');
+ const shoulder=project(x,y-.54,z+.09,f);
+ ellipse(shoulder[0],shoulder[1],S*.29,S*.115,'#b4aacb');
+}
+function personDraw(a,isRobot=false){if(Math.round(a.f)!==Number(show))return;if(!isRobot&&!a.visible)return;if(!isRobot&&a.bed&&!a.moving){bedriddenGrandmaDraw(a);return;}if(!isRobot&&a.seat&&!a.moving){seatedPersonDraw(a);return;}let [x,y]=pointAt(a),s=S*(isRobot?1.08:a.height??1),moving=a.moving,phase=a.phase||0,leg=moving?Math.sin(phase)*s*.11:0,bodyY=y-s*.49,headY=y-s*.92;ellipse(x,y,s*.30,s*.13,'#203b3d31');if(isRobot){ellipse(x,y,s*.53,s*.25,'#13c5b02b');ctx.strokeStyle='#0cae9d';ctx.lineWidth=1.2;ctx.beginPath();ctx.ellipse(x,y,s*.43,s*.20,0,0,Math.PI*2);ctx.stroke();}
 function line(x1,y1,x2,y2,c,w){ctx.beginPath();ctx.moveTo(x1,y1);ctx.lineTo(x2,y2);ctx.strokeStyle=c;ctx.lineWidth=w;ctx.lineCap='round';ctx.stroke();}
 let main=isRobot?'#f3f7f6':a.color, edge=isRobot?'#234e58':shade(a.color,.62);line(x-s*.105,bodyY+s*.13,x-s*.12-leg,y-s*.06,edge,s*.135);line(x+s*.105,bodyY+s*.13,x+s*.12+leg,y-s*.06,edge,s*.135);line(x-s*.13-leg,y-s*.06,x-s*.19-leg,y,edge,s*.12);line(x+s*.13+leg,y-s*.06,x+s*.18+leg,y,edge,s*.12);ctx.fillStyle=main;ctx.beginPath();ctx.roundRect(x-s*.18,bodyY-s*.2,s*.36,s*.42,s*.09);ctx.fill();ctx.strokeStyle=edge;ctx.lineWidth=Math.max(.7,s*.028);ctx.stroke();let arm=moving?Math.sin(phase)*s*.12:isRobot?Math.sin(phase)*s*.055:0;line(x-s*.15,bodyY-s*.12,x-s*.26,bodyY+s*.18+arm,edge,s*.1);line(x+s*.15,bodyY-s*.12,x+s*.26,bodyY+s*.18-arm,edge,s*.1);if(isRobot){ctx.fillStyle='#f0f5f4';ctx.beginPath();ctx.roundRect(x-s*.17,headY-s*.06,s*.34,s*.29,s*.075);ctx.fill();ctx.strokeStyle='#214c57';ctx.stroke();ctx.fillStyle='#214c57';ctx.fillRect(x-s*.125,headY+s*.015,s*.25,s*.12);ellipse(x-s*.055,headY+s*.08,s*.028,s*.03,'#6cf5e6');ellipse(x+s*.055,headY+s*.08,s*.028,s*.03,'#6cf5e6');ellipse(x,bodyY-s*.02,s*.055,s*.055,'#10bcab');}else{ellipse(x,headY+s*.09,s*.15,s*.17,'#d5aa89');ellipse(x,headY+s*.021,s*.15,s*.085,pplHair(a.id));}
 if(isRobot){textP('A-001',x,y+s*.28,{font:'700 10px Segoe UI,Arial',bg:'#176e6b',color:'white'});} }
