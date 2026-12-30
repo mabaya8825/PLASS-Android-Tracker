@@ -36,7 +36,7 @@
 <h3>Independence, not personal service</h3><p>Capable family members get their own water, coffee and snacks, manage their belongings and maintain their personal hygiene. The android is not there to fetch things on demand or remove ordinary acts of self-care. Parents and older children continue to develop practical life skills and pursue their education, employment, interests and relationships.</p>
 <h3>Parents remain parents</h3><p>Parents supervise their sons’ homework, discuss what they are learning and help them develop good study habits. Browser-based research and learning tools can offer guidance, but the sons do their own work. The android does not replace parents, serve as their tutor or raise the children.</p>
 <h3>Cleaning without disrupting family life</h3><p>The sons tidy their own bedrooms and put away personal belongings. Bathrooms and shared spaces have cleaning priority throughout the week. On weekends, when the family is out at a park or enjoying entertainment, the android may deep-clean unoccupied bedrooms, vacuum and change bedding. It respects private spaces and does not record private hygiene.</p>
-<h3>More time for meaningful living</h3><p>Family meals, homework together, weekend outings and shared leisure remain important. Getting help with demanding tasks can give parents more time for parenting, learning, rest and personal goals. When work is complete, the android can recharge, perform self-maintenance or stay available for care needs instead of inventing unnecessary duties.</p>
+<h3>Gardens and pool</h3><p>Gardening has exactly one fifteen-minute morning slot every day. Pool cleaning is a low-priority weekend morning task after caregiving, even on outing days. Family pool time occurs on selected stay-home weekends only, with adult supervision. Urgent caregiving takes priority over outdoor chores; missed outdoor work is not added to the quiet queue.</p><h3>More time for meaningful living</h3><p>Family meals, homework together, weekend outings and shared leisure remain important. Getting help with demanding tasks can give parents more time for parenting, learning, rest and personal goals. When work is complete, the android can recharge, perform self-maintenance or stay available for care needs instead of inventing unnecessary duties.</p>
 <p class="principle">The ultimate goal of automation is greater human autonomy, not greater human helplessness.</p><p class="subtle">This is a concept simulation, not a real-world caregiving system or a claim about current robot capabilities.</p><div class="page-actions"><button type="button" data-plass-back>Back to Simulation</button></div></section>
 
 <section class="plass-page" id="plass-abilities" hidden aria-labelledby="abilitiesTitle"><h2 id="abilitiesTitle" tabindex="-1">Abilities</h2><p>A general-purpose household android could combine physical work, digital knowledge and continuous learning. These are proposed capabilities for a future unit, not verified capabilities of a currently available robot.</p>
@@ -73,12 +73,12 @@
 const $=id=>document.getElementById(id), DAYS=['Monday','Tuesday','Wednesday','Thursday','Friday','Saturday','Sunday'], C={meal:'#cf8532',care:'#8a68b8',flex:'#437fb8',quiet:'#868ca2',charge:'#1e9976',standby:'#af6570',alert:'#cc5c68'};
 const categoryNames={meal:'Meals / cooking',care:'Caregiving / hygiene',flex:'Flexible household operations',quiet:'Quiet household tasks',charge:'Charging / self-maintenance',standby:'Standby / monitoring',alert:'Priority care alert'};
 const BLOCKS=[{h:0,k:'standby',name:'Standby / monitoring'},{h:2,k:'charge',name:'Charging / self-maintenance'},{h:4,k:'care',name:'Caregiving / hygiene'},{h:6,k:'meal',name:'Meals / food'},{h:8,k:'charge',name:'Charging / self-maintenance'},{h:10,k:'care',name:'Caregiving / hygiene'},{h:12,k:'flex',name:'Cleanup'},{h:14,k:'charge',name:'Charging / self-maintenance'},{h:16,k:'care',name:'Caregiving / hygiene'},{h:18,k:'meal',name:'Meals / food'},{h:20,k:'charge',name:'Charging / self-maintenance'},{h:22,k:'care',name:'Caregiving / hygiene'}];
-function blockFor(b,d){const wd=weekdayIndex(d);if(wd===5&&(b.h===12||b.h===18))return {...b,k:'flex',name:'Laundry / folding'+(b.h===12&&weekendOuting(d,780)?' / bedrooms':'')};if(wd===6&&b.h===12)return {...b,k:'flex',name:'Shared-space cleaning'+(weekendOuting(d,780)?' / bedrooms':'')};if(wd<5&&b.h===12)return {...b,k:'flex',name:'Bathrooms / shared spaces'};if(wd===6&&b.h===18)return {...b,k:'flex',name:'Inventory / restocking'};return b;}
+function blockFor(b,d){const wd=weekdayIndex(d);if(wd===5&&(b.h===12||b.h===18))return {...b,k:'flex',name:'Laundry / folding'+(b.h===12&&weekendOuting(d,780)?' / bedrooms':'')};if(wd===6&&b.h===12)return {...b,k:'flex',name:'Shared-space cleaning'+(weekendOuting(d,780)?' / bedrooms':'')};if(wd<5&&b.h===12)return {...b,k:'flex',name:'Bathrooms / shared spaces'};if(wd===6&&b.h===18)return {...b,k:'flex',name:'Inventory / restocking'};if(b.h===6)return {...b,name:wd>=5?'Meals / gardens / pool':'Meals / gardens'};return b;}
 const today=new Date(), BASE_MONDAY=Date.UTC(today.getFullYear(),today.getMonth(),today.getDate()-((today.getDay()+6)%7));
 const weekdayIndex=d=>((d%7)+7)%7;
 function dateInfo(d){const x=new Date(BASE_MONDAY+d*86400000);return {date:String(x.getUTCMonth()+1).padStart(2,'0')+'/'+String(x.getUTCDate()).padStart(2,'0')+'/'+x.getUTCFullYear(),day:DAYS[weekdayIndex(d)]};}
 function dateTime(d,m,seconds){let info=dateInfo(d);let h=Math.floor(m/60),mm=String(m%60).padStart(2,'0');return info.date+' '+info.day+' '+String(h%12||12).padStart(2,'0')+':'+mm+':'+String(seconds).padStart(2,'0')+' '+(h<12?'AM':'PM');}
-const ROOMS={laundry:{n:'Laundry / dock',f:0,x:0,y:0,w:5.5,d:4.45,p:[3.15,3.5],fill:'#b8d8d3'},kitchen:{n:'Kitchen',f:0,x:5.5,y:0,w:6.1,d:4.45,p:[8.55,3.05],fill:'#f3dfb5'},dining:{n:'Dining room',f:0,x:11.6,y:0,w:6.1,d:4.45,p:[14.65,3.6],fill:'#e8d6bf'},toilet:{n:'Toilet',f:0,x:0,y:6.1,w:5.5,d:4.65,p:[2.75,7.05],fill:'#d0e5ef'},family:{n:'Family room',f:0,x:5.5,y:6.1,w:6.1,d:4.65,p:[8.55,7.15],fill:'#e5d9c5'},living:{n:'Living room',f:0,x:11.6,y:6.1,w:6.1,d:4.65,p:[14.65,7.2],fill:'#daddcc'},parents:{n:'Parents’ room',f:1,x:0,y:0,w:5.5,d:4.45,p:[2.75,3.35],fill:'#dfd5e8'},bath2:{n:'Bathroom 2',f:1,x:5.5,y:0,w:6.1,d:4.45,p:[8.55,3.25],fill:'#b6d4e7'},sons:{n:'Sons’ room',f:1,x:11.6,y:0,w:6.1,d:4.45,p:[14.65,3.45],fill:'#d5dfef'},baby:{n:'Baby’s room',f:1,x:0,y:6.1,w:5.5,d:4.65,p:[2.75,7.12],fill:'#f0d5df'},bath1:{n:'Bathroom 1',f:1,x:5.5,y:6.1,w:6.1,d:4.65,p:[8.55,7.12],fill:'#cce2ef'},grandma:{n:'Grandmother',f:1,x:11.6,y:6.1,w:6.1,d:4.65,p:[14.65,7.15],fill:'#e1d9ee'},entry:{n:'Entry',f:0,x:17.7,y:6.1,w:2.7,d:4.65,p:[19.15,9.45],fill:'#c7d9b6'},stairs:{n:'Staircase',f:0,x:17.7,y:0,w:2.7,d:6.1,p:[19.05,5.27],fill:'#ddc9a0'},dock:{n:'Charging dock',f:0,x:3.72,y:1.05,p:[4.15,1.71]}};
+const ROOMS={laundry:{n:'Laundry / dock',f:0,x:0,y:0,w:5.5,d:4.45,p:[3.15,3.5],fill:'#b8d8d3'},kitchen:{n:'Kitchen',f:0,x:5.5,y:0,w:6.1,d:4.45,p:[8.55,3.05],fill:'#f3dfb5'},dining:{n:'Dining room',f:0,x:11.6,y:0,w:6.1,d:4.45,p:[14.65,3.6],fill:'#e8d6bf'},toilet:{n:'Toilet',f:0,x:0,y:6.1,w:5.5,d:4.65,p:[2.75,7.05],fill:'#d0e5ef'},family:{n:'Family room',f:0,x:5.5,y:6.1,w:6.1,d:4.65,p:[8.55,7.15],fill:'#e5d9c5'},living:{n:'Living room',f:0,x:11.6,y:6.1,w:6.1,d:4.65,p:[14.65,7.2],fill:'#daddcc'},parents:{n:'Parents’ room',f:1,x:0,y:0,w:5.5,d:4.45,p:[2.75,3.35],fill:'#dfd5e8'},bath2:{n:'Bathroom 2',f:1,x:5.5,y:0,w:6.1,d:4.45,p:[8.55,3.25],fill:'#b6d4e7'},sons:{n:'Sons’ room',f:1,x:11.6,y:0,w:6.1,d:4.45,p:[14.65,3.45],fill:'#d5dfef'},baby:{n:'Baby’s room',f:1,x:0,y:6.1,w:5.5,d:4.65,p:[2.75,7.12],fill:'#f0d5df'},bath1:{n:'Bathroom 1',f:1,x:5.5,y:6.1,w:6.1,d:4.65,p:[8.55,7.12],fill:'#cce2ef'},grandma:{n:'Grandmother',f:1,x:11.6,y:6.1,w:6.1,d:4.65,p:[14.65,7.15],fill:'#e1d9ee'},entry:{n:'Entry',f:0,x:17.7,y:6.1,w:2.7,d:4.65,p:[19.15,9.45],fill:'#c7d9b6'},stairs:{n:'Staircase',f:0,x:17.7,y:0,w:2.7,d:6.1,p:[19.05,5.27],fill:'#ddc9a0'},dock:{n:'Charging dock',f:0,x:3.72,y:1.05,p:[4.15,1.71]},garage:{n:'Two-car garage',f:0,x:20.4,y:0,w:6.3,d:4.45,p:[23.55,4.02],fill:'#b8c0c4'},storage:{n:'Storage / secondary fridge & pantry',f:0,x:26.7,y:0,w:2.65,d:4.45,p:[28.0,3.52],fill:'#ead9b4'},workshop:{n:'Workshop',f:0,x:29.35,y:0,w:3.05,d:4.45,p:[30.87,3.52],fill:'#d1c6b8'},garden:{n:'Gardens',f:0,x:20.4,y:6.1,w:4.75,d:4.65,p:[22.77,7.25],fill:'#a7c58e'},pool:{n:'Swimming pool',f:0,x:25.15,y:6.1,w:7.25,d:4.65,p:[28.7,6.70],fill:'#b5dce5'}};
 const CAMERAS=[['kitchen','Kitchen'],['family','Family room'],['living','Living room'],['dining','Dining room'],['laundry','Laundry'],['baby','Baby’s room'],['grandma','Grandmother’s room'],['entry','Entrance'],['stairs','Stairs / landing']];
 const cameraIds=new Set(CAMERAS.map(c=>c[0]));
 const cameraName=id=>CAMERAS.find(c=>c[0]===id)?.[1]||'Care room';
@@ -105,8 +105,10 @@ T(330,360,'care','grandma','Grandmother: feeding and morning support','Assist wi
 T(360,385,'meal','kitchen','Cook breakfast','Prepare breakfast for the household.'),
 T(385,390,'meal','kitchen','Set out breakfast','Finish portioning breakfast for the family.'),
 T(390,430,'meal','dining','Serve breakfast','Serve breakfast to the family at 6:30 AM and assist the baby’s caregiver as needed. Grandmother receives meals in bed during her care sessions.',{effect:'meal'}),
-T(430,480,'meal','kitchen',weekend?'Prepare lunch and make-ahead dinner':'Pack lunches and prepare dinner ingredients','Prepare and safely store lunch'+(weekend?' and dinner portions so the family can reheat them later during the laundry or inventory session.':'; make packed school and work lunches and portion ingredients for dinner.')),
-charge(480,'Morning charging / self-maintenance'),
+T(430,445,'flex','garden','Daily gardening (15 minutes)','Water plants, check garden beds and do light tidying. One morning session only; never extend it or repeat it later.',{fixedOutdoor:true}),
+ T(445,weekend?465:480,'meal','kitchen',weekend?'Prepare lunch and make-ahead dinner':'Pack lunches and prepare dinner ingredients','Prepare and safely store lunch'+(weekend?' and dinner portions so the family can reheat them later during the laundry or inventory session.':'; make packed school and work lunches and portion ingredients for dinner.')),
+...(weekend?[T(465,480,'flex','pool','Weekend pool cleaning (low priority)','Skim the pool and check the deck after morning caregiving, even on family outing days. Skip or stop if a care alert requires attention.',{fixedOutdoor:true,lowPriority:true})]:[]),
+ charge(480,'Morning charging / self-maintenance'),
 T(600,630,'care','baby','Baby: diaper and hygiene','Visit the baby’s room to assist the caregiver with changing, washing and comfort.',{privacy:true}),
 T(630,660,'care','baby','Baby: lunch and feeding','Serve the prepared meal in the baby’s room and assist the caregiver with feeding.'),
 T(660,690,'care','grandma','Grandmother: hygiene and companionship','Visit her room for personal hygiene and comfort with her consent.',{privacy:true}),
@@ -167,9 +169,11 @@ return [
  T(start+95,start+120,'flex','laundry','Fold and put away clothes','Finish folding dry items and organize clean clothes for the household.',{effect:'fold',loads:1})
 ];}
 const inventory=[
-T(1080,1105,'flex','kitchen','Fridge and pantry inventory','Count food and pantry supplies; list missing items.'),
+T(1080,1095,'flex','kitchen','Kitchen fridge and pantry inventory','Count kitchen food and pantry supplies; list missing items.'),
+ T(1095,1105,'flex','storage','Secondary fridge and pantry inventory','Check the garage-side storage, backup refrigerator and pantry supplies.'),
 T(1105,1130,'flex','entry','Receive weekly grocery delivery','Collect the prearranged grocery delivery and check it against the list.',{effect:'delivery'}),
-T(1130,1160,'flex','kitchen','Restock fridge and pantry','Organize the delivered groceries and make a weekly shopping list.',{effect:'groceries'}),
+T(1130,1148,'flex','kitchen','Restock kitchen fridge and pantry','Organize delivered groceries and make a weekly shopping list.'),
+ T(1148,1160,'flex','storage','Restock secondary fridge and pantry','Store extra groceries in the backup refrigerator and pantry.',{effect:'groceries'}),
 T(1160,1185,'flex','grandma','Medicine and care supplies inventory','Check sealed medication and care-supply stock with the caregiver; flag items needing replenishment.',{effect:'meds'}),
 T(1185,1200,'flex','family','Household inventory and weekly plan','Review supplies and note needed purchases for next week.')
 ];
@@ -184,7 +188,7 @@ function writeLog(s,tag=''){logs.unshift({time:fmt(minute),day:DAYS[weekdayIndex
 function escapeHtml(s){return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
 function effect(t){if(t.effect==='meal')grocery=clamp(grocery-5,0,100);if(t.effect==='groceries')grocery=clamp(grocery+65,0,100);if(t.effect==='wash'){const n=Math.min(laundry,t.loads||1);laundry-=n;for(let i=0;i<n;i++)foldQueue.push('Clean clothes / towels');}if(t.effect==='fold'){for(let i=0;i<(t.loads||1)&&foldQueue.length;i++)foldQueue.shift();}if(t.effect==='meds')meds+=7;}
 function taskAt(m){let t=schedule.find(t=>m>=t.start&&m<t.end)||schedule[0];if(t.optional&&!foldQueue.length&&!carry.length)return {...t,k:'standby',room:'dock',title:'Early docking / standby',desc:'No outstanding quiet work; android is available at the dock.'};if(t.optional&&carry.length&&!foldQueue.length)return {...t,room:carry[0].room,title:'Finish queued task',desc:carry[0].title,carryTask:true};return t;}
-function queueMiss(t){if(t&&['parents','sons'].includes(t.room)){writeLog('Interrupted bedroom cleaning: '+t.title+' · resume during this outing if time permits; otherwise wait for the next weekend outing.');return;}if(t&&(t.k==='flex'||t.k==='quiet')&&!carry.some(x=>x.title===t.title)){carry.push(t);writeLog('Deferred: '+t.title+' · moved to quiet queue.');}}
+function queueMiss(t){if(t?.fixedOutdoor){writeLog('Outdoor task interrupted by priority care; no additional session today: '+t.title);return;}if(t&&['parents','sons'].includes(t.room)){writeLog('Interrupted bedroom cleaning: '+t.title+' · resume during this outing if time permits; otherwise wait for the next weekend outing.');return;}if(t&&(t.k==='flex'||t.k==='quiet')&&!carry.some(x=>x.title===t.title)){carry.push(t);writeLog('Deferred: '+t.title+' · moved to quiet queue.');}}
 function complete(t){if(!t||done.has(t.id)||(!t.optional&&carry.some(c=>c.id===t.id&&c.title===t.title)))return;if(t.k!=='charge'&&t.k!=='standby'){done.add(t.id);effect(t);if(t.carryTask&&carry.length){let c=carry.shift();effect(c);writeLog('Completed deferred: '+c.title);}writeLog('Completed: '+t.title);}}
 function routeTo(a,room){if(a.target===room&&a.route.length)return;if(a.room===room&&!a.moving)return;const to=roomOf(room),from=roomOf(a.room),dest={f:to.f,x:to.p[0],y:to.p[1]},path=[];const hall=5.28;const push=(f,x,y)=>{let prev=path.at(-1)||a;if(Math.abs(prev.x-x)+Math.abs(prev.y-y)+Math.abs(prev.f-f)>.05)path.push({f,x,y});};
 if(a.moving){let nearest=Math.round(a.f);if(Math.abs(a.f-nearest)>.005){push(nearest,19.05,1.1);}push(nearest,a.x,hall);}else if(a.room==='dock'||a.room==='laundry'){push(a.f,3.2,3.78);push(a.f,2.75,hall);}else if(a.room==='entry'){push(a.f,19.05,hall);}else{push(a.f,from.p[0],hall);}
@@ -257,7 +261,9 @@ function weekendOuting(d,m){
  if(wd===6&&week===1&&m>=720&&m<840)return {baby:false};
  return null;
 }
-const MORNING_BATH={dad:[350,365,'bath2'],mom:[365,380,'bath2'],son1:[355,370,'bath1'],son2:[370,385,'bath1']};
+// Pool use is occasional, only on selected whole stay-home weekend days.
+ function weekendPoolDay(d){const wd=weekdayIndex(d),week=((Math.floor(d/7)%3)+3)%3;return (wd===5&&week===2)||(wd===6&&week===0);}
+ const MORNING_BATH={dad:[350,365,'bath2'],mom:[365,380,'bath2'],son1:[355,370,'bath1'],son2:[370,385,'bath1']};
 const EVENING_BATH={dad:[1275,1290,'bath2'],mom:[1290,1305,'bath2'],son1:[1260,1275,'bath1'],son2:[1275,1290,'bath1']};
 function familyAt(p,m,d){
 const w=weekdayIndex(d)>=5,outing=weekendOuting(d,m),parent=p.id==='dad'||p.id==='mom',son=p.id.startsWith('son');
@@ -272,7 +278,8 @@ if(parent||son){
  else if(!w&&m>=1020&&m<1035){r='entry';status='Returning home';}
  else if(m>=1170&&m<1200){r='dining';status='Dinner / family';}
  else if(!w&&m>=1200&&m<1260){r='living';status=parent?'Helping sons with homework':'Homework with parents';}
- else if(w&&((m>=600&&m<720)||(m>=1200&&m<1260))){r='family';status='Watching TV with family';}
+ else if(w&&weekendPoolDay(d)&&m>=630&&m<690){r='pool';status='Pool time with family';}
+  else if(w&&((m>=600&&m<720)||(m>=1200&&m<1260))){r='family';status='Watching TV with family';}
  else if(m>=evening[0]&&m<evening[1]){r=evening[2];status='Evening bathroom routine';}
  else if(w&&m>=430&&m<1170){r='family';status='At home / family activities';}
  else if(!w&&m>=1035&&m<1170){r=son?'sons':'family';status=son?'Personal time / independent browsing':'At home / family time';}
@@ -294,7 +301,7 @@ if(parent||son){
  else if(m<300||m>=1320)status='Sleeping / resting in bed';
 }
 return {r,status,bed,seat:seatFor(p.id,r,status)};}
-function actorPosition(a,state,i){const rr=roomOf(state.r);if(state.bed)return {x:GRANDMA_BED.x,y:GRANDMA_BED.y,f:GRANDMA_BED.f};return state.seat?{x:state.seat.x,y:state.seat.y,f:rr.f}:{x:rr.p[0]+(i%3-1)*.66,y:rr.p[1]+(Math.floor(i/3)-.5)*.5,f:rr.f};}
+function actorPosition(a,state,i){const rr=roomOf(state.r);if(state.bed)return {x:GRANDMA_BED.x,y:GRANDMA_BED.y,f:GRANDMA_BED.f};if(state.r==='pool')return {x:26.5+(i%4)*1.22,y:8.58+(i%2)*.48,f:0};return state.seat?{x:state.seat.x,y:state.seat.y,f:rr.f}:{x:rr.p[0]+(i%3-1)*.66,y:rr.p[1]+(Math.floor(i/3)-.5)*.5,f:rr.f};}
 const actors=PPL.map((p,i)=>{let state=familyAt(p,minute,0),position=actorPosition(p,state,i);return {...p,...position,room:state.r,target:state.r,route:[],phase:0,moving:false,visible:state.r!=='away',bed:state.bed,seat:state.seat,seatTarget:state.seat?state.seat.id+':'+state.r:null};});
 function routeToSeat(a,state,i){
  const dest=actorPosition(a,state,i),r=state.r,seat=state.seat;
@@ -378,7 +385,7 @@ function renderUI(force=false){
 }
 // Isometric scene: geometric model, rendered without external assets or network dependencies.
 const cv=$('house'),ctx=cv.getContext('2d');let W=800,H=650,DPR=1,S=20,origins={},drag=null,frame=0;
-const WID=20.4,DEP=10.75,wallH=.67,objects=[[],[]];
+const WID=20.4,FIRST_WID=32.4,DEP=10.75,wallH=.67,objects=[[],[]];
 function add(f,x,y,z,w,d,h,c,typ='box'){objects[f].push({x,y,z,w,d,h,c,typ});}
 function box(f,x,y,w,d,h,c,z=0){add(f,x,y,z,w,d,h,c);}
 function wall(f,x,y,w,d,h=wallH){const nx=Math.max(1,Math.ceil(w/1.2)),ny=Math.max(1,Math.ceil(d/1.2));for(let i=0;i<nx;i++)for(let j=0;j<ny;j++)box(f,x+i*w/nx,y+j*d/ny,w/nx,d/ny,h,'#edf2ee');}
@@ -418,7 +425,7 @@ function rug(f,x,y,w,d,c){add(f,x,y,.028,w,d,.002,c,'rug');}
 // Composite objects share a depth anchor; their parts render in explicit physical order.
 function furnitureGroup(f,x,y,w,d,build){const start=objects[f].length;build();const parts=objects[f].splice(start);objects[f].push({x,y,w,d,parts,typ:'group'});}
 function furniture(){for(let f=0;f<2;f++){// outer low wall and interior partitions, open door gaps at the corridor
- wall(f,0,0,WID,.11,.85);wall(f,0,0,.11,DEP,.65);wall(f,WID-.11,0,.11,DEP,.65);wall(f,0,DEP-.11,18.0,.11,.38);wall(f,19.7,DEP-.11,.7,.11,.38);
+ wall(f,0,0,WID,.11,.85);wall(f,0,0,.11,DEP,.65);if(f===1)wall(f,WID-.11,0,.11,DEP,.65);else{wall(f,WID-.11,0,.11,4.45,.65);wall(f,WID-.11,6.1,.11,DEP-6.1,.65);}wall(f,0,DEP-.11,18.0,.11,.38);wall(f,19.7,DEP-.11,.7,.11,.38);
  for(let x of [5.5,11.6,17.7]){wall(f,x,0,.11,4.45);wall(f,x,6.1,.11,4.65);}
  for(let r of Object.values(ROOMS).filter(r=>r.f===f&&r.w&&r.x<17.7)){let y=r.y<5?4.45:6.1;segmentDoor(f,r.x,y,r.w);}
 
@@ -476,6 +483,43 @@ function furniture(){for(let f=0;f<2;f++){// outer low wall and interior partiti
  bookcase(0,11.98,6.43,1.72,.45);bookcase(0,15.64,6.43,1.72,.45);
  box(0,14.21,8.52,.43,.31,.05,'#a6b3a4',.45);
  plant(0,13.84,10.11);plant(0,16.96,6.92);box(0,18.05,9.95,.9,.65,.43,'#c9b298');
+ // First-floor garage, utility wing and outdoor spaces, with a through-hall access.
+ wall(0,20.4,0,FIRST_WID-20.4,.11,.75);
+ wall(0,FIRST_WID-.11,0,.11,4.45,.65);
+ for(const x of [26.7,29.35])wall(0,x,0,.11,4.45);
+ for(const id of ['garage','storage','workshop']){const r=ROOMS[id];segmentDoor(0,r.x,4.45,r.w);}
+ // Two parked cars, distinct body colors and visible wheels/windscreens.
+ function parkedCar(x,y,c){
+  furnitureGroup(0,x,y,2.05,3.38,()=>{
+   for(let yy of [y+.48,y+2.55])for(let xx of [x-.06,x+1.73])box(0,xx,yy,.38,.52,.39,'#303a3b');
+   box(0,x,y,2.05,3.38,.43,c,.20);
+   box(0,x+.20,y+.85,1.65,1.55,.53,c,.63);
+   box(0,x+.27,y+.64,1.51,.38,.09,'#688b9a',.69);
+   box(0,x+.27,y+2.25,1.51,.39,.09,'#688b9a',.69);
+   for(let xx of [x+.13,x+1.58]){box(0,xx,y+.02,.32,.13,.10,'#e5e4c7',.48);box(0,xx,y+3.25,.32,.10,.09,'#b94c51',.48);}
+  });
+ }
+ parkedCar(20.93,.48,'#7798ac');parkedCar(24.08,.48,'#b9b7ae');
+ // Shelves, cabinet, secondary fridge and organized pantry.
+ bookcase(0,26.98,.24,1.22,.55);bookcase(0,27.03,1.08,1.12,.54);
+ box(0,28.26,.24,.90,1.02,1.78,'#c0d0d3');box(0,28.30,1.25,.82,.04,.72,'#e7eeec',1.01);
+ box(0,28.41,1.29,.10,.05,.48,'#869c9f',.84);
+ for(let j=0;j<3;j++)box(0,27.1+j*.34,2.30,.29,.52,.42,'#c5ac7e');
+ // Workbench, tool cabinet and visibly arranged tools.
+ counter(0,29.62,.22,2.43,.80,'#a99985');box(0,29.62,.22,2.43,.10,.72,'#89745d',.89);
+ for(let j=0;j<5;j++)box(0,29.85+j*.41,.35,.16,.28,.08,['#6d858b','#c6a35d','#80938d'][j%3],.92);
+ box(0,31.30,1.45,.85,.65,1.18,'#9babb3');for(let j=0;j<3;j++)box(0,31.40,2.11,.60,.04,.07,'#d5dddd',.22+j*.28);
+ chair(0,30.02,1.34,'#a69b8b');
+ // Garden beds and flowers with open paths for the android.
+ for(const x of [20.75,23.48]){rug(0,x,7.85,1.25,2.45,'#a78b68');rug(0,x+.08,7.93,1.09,2.29,'#765e43');
+ for(let y=8.08;y<10.05;y+=.52){for(let j=0;j<2;j++){const px=x+.21+j*.51;box(0,px,y,.32,.32,.27,'#68975f',.18);box(0,px+.08,y+.08,.16,.16,.15,['#d9b85f','#d8848b','#8eb087'][Math.round(y*5+j)%3],.45);}}}
+ // Pool coping, blue water surface, gentle tile lines, deck furniture and steps.
+ rug(0,25.32,6.27,6.91,4.31,'#e4d9be');
+ rug(0,25.62,7.15,6.40,3.06,'#eee9d7');
+ rug(0,25.84,7.37,5.96,2.62,'#4eb4cb');
+ for(let j=0;j<9;j++)rug(0,26.0+j*.62,7.58,.38,.035,'#95dce7');
+ for(let j=0;j<3;j++)box(0,25.92,7.48+j*.27,.91,.24,.045,'#b8e3e8',.09);
+ for(const x of [30.8,31.52]){box(0,x,6.34,.57,.54,.14,'#aaa18e');box(0,x,6.35,.57,.12,.38,'#f0eee2',.14);}
  // upstairs bedrooms: distinct beds in sons' room, bathrooms between rooms
  rug(1,.45,1.0,4.55,3.15,'#cec0d6');bed(1,.52,.42,2.1,2.63,'#adc3c3');box(1,3.82,.35,1.22,2.75,1.45,'#c6b69c');box(1,.15,2.5,.55,.55,.51,'#b79f86');box(1,2.75,.4,.62,.55,.48,'#b79f86');plant(1,4.64,3.65);bath(1,5.5,0);rug(1,6.85,2.3,3.28,.86,'#b6d3dc');
  rug(1,12.05,.66,5.13,3.33,'#c0cfe2');bed(1,11.86,.42,1.52,2.55,'#85a7bd');bed(1,15.98,.42,1.54,2.55,'#b0b6cf');table(1,13.8,.31,1.8,.82,.72,'#a38b70');chair(1,14.43,1.28,'#9fafa9');box(1,13.95,.49,.55,.42,.05,'#668bae',.72);box(1,14.65,.47,.57,.4,.045,'#c1a978',.72);box(1,16.83,3.31,.67,.73,.8,'#b9c1c9');
@@ -494,8 +538,8 @@ function rect3(f,x,y,w,d,fill,z=0,stroke=null){poly([[x,y],[x+w,y],[x+w,y+d],[x,
 function depth(o){return (o.x+o.w/2-WID/2)*Math.sin(angle)+(o.y+o.d/2-DEP/2)*Math.cos(angle);}
 function cube(o,f){if(o.parts){for(const part of o.parts)cube(part,f);return;}if(o.typ==='plate'){let points=[];for(let i=0;i<24;i++){let a=i*Math.PI/12;points.push(project(o.x+o.w/2+Math.cos(a)*o.w/2,o.y+o.d/2+Math.sin(a)*o.d/2,o.z+o.h,f));}poly(points,o.c,'#a28c73',.45);return;}let {x,y,z,w,d,h,c}=o;const p=[project(x,y,z,f),project(x+w,y,z,f),project(x+w,y+d,z,f),project(x,y+d,z,f)],q=[project(x,y,z+h,f),project(x+w,y,z+h,f),project(x+w,y+d,z+h,f),project(x,y+d,z+h,f)];let faces=[{idx:0,dd:depth({x:x,y:y,w,d:0}),k:.89},{idx:1,dd:depth({x:x+w,y,w:0,d}),k:.76},{idx:2,dd:depth({x,y:y+d,w,d:0}),k:.82},{idx:3,dd:depth({x,y,w:0,d}),k:.78}].sort((a,b)=>a.dd-b.dd);for(let v of faces.slice(2)){let i=v.idx,j=(i+1)%4;poly([p[i],p[j],q[j],q[i]],shade(c,v.k),null);}poly(q,shade(c,1.035),shade(c,.83),.42);}
 function textP(txt,x,y,style={}){ctx.save();ctx.font=style.font||'600 12px Segoe UI,Arial';ctx.textAlign=style.align||'center';ctx.textBaseline='middle';if(style.bg){let w=ctx.measureText(txt).width;ctx.fillStyle=style.bg;ctx.beginPath();ctx.roundRect(x-w/2-5,y-8,w+10,16,4);ctx.fill();}ctx.fillStyle=style.color||'#385557';ctx.fillText(txt,x,y);ctx.restore();}
-function calculate(){let r=cv.getBoundingClientRect();DPR=Math.min(window.devicePixelRatio||1,2);W=r.width;H=r.height;if(cv.width!==Math.round(W*DPR)||cv.height!==Math.round(H*DPR)){cv.width=Math.round(W*DPR);cv.height=Math.round(H*DPR);}ctx.setTransform(DPR,0,0,DPR,0,0);let pts=[];for(let x of [0,WID])for(let y of [0,DEP])for(let z of [-.34,1.7])pts.push(raw(x,y,z));let minX=Math.min(...pts.map(p=>p[0])),maxX=Math.max(...pts.map(p=>p[0])),minY=Math.min(...pts.map(p=>p[1])),maxY=Math.max(...pts.map(p=>p[1]));let dual=show==='both',areaH=H,tileH=dual?areaH/2:areaH;S=Math.min((W-31)/(maxX-minX), (tileH-35)/(maxY-minY))*zoom;const cx=W/2-(minX+maxX)*S/2,baseY=-(minY+maxY)*S/2;origins[1]=[cx,(dual?tileH/2:areaH/2)+baseY];origins[0]=[cx,(dual?tileH*1.5:areaH/2)+baseY];if(show==='0')origins[1]=[cx,origins[0][1]-tileH];if(show==='1')origins[0]=[cx,origins[1][1]+tileH];return tileH;}
-function floorDraw(f){const dark=minute<360||minute>1170;cube({x:0,y:0,z:-.28,w:WID,d:DEP,h:.28,c:'#90a8a0'},f);rect3(f,0,0,WID,DEP,dark?'#d3e1da':'#e1e8df',.01,'#9eb1a7');Object.values(ROOMS).filter(r=>r.f===f&&r.w).forEach(r=>{rect3(f,r.x+.04,r.y+.04,r.w-.08,r.d-.08,r.fill,.022,'#a5b5ad');});if(f===1)rect3(f,17.7,0,2.7,DEP,'#ddc9a0',.024,'#a5b5ad');
+function calculate(){let r=cv.getBoundingClientRect();DPR=Math.min(window.devicePixelRatio||1,2);W=r.width;H=r.height;if(cv.width!==Math.round(W*DPR)||cv.height!==Math.round(H*DPR)){cv.width=Math.round(W*DPR);cv.height=Math.round(H*DPR);}ctx.setTransform(DPR,0,0,DPR,0,0);let pts=[];for(let x of [0,show==='1'?WID:FIRST_WID])for(let y of [0,DEP])for(let z of [-.34,1.7])pts.push(raw(x,y,z));let minX=Math.min(...pts.map(p=>p[0])),maxX=Math.max(...pts.map(p=>p[0])),minY=Math.min(...pts.map(p=>p[1])),maxY=Math.max(...pts.map(p=>p[1]));let dual=show==='both',areaH=H,tileH=dual?areaH/2:areaH;S=Math.min((W-31)/(maxX-minX), (tileH-35)/(maxY-minY))*zoom;const cx=W/2-(minX+maxX)*S/2,baseY=-(minY+maxY)*S/2;origins[1]=[cx,(dual?tileH/2:areaH/2)+baseY];origins[0]=[cx,(dual?tileH*1.5:areaH/2)+baseY];if(show==='0')origins[1]=[cx,origins[0][1]-tileH];if(show==='1')origins[0]=[cx,origins[1][1]+tileH];return tileH;}
+function floorDraw(f){const dark=minute<360||minute>1170;const width=f===0?FIRST_WID:WID;cube({x:0,y:0,z:-.28,w:width,d:DEP,h:.28,c:'#90a8a0'},f);rect3(f,0,0,width,DEP,dark?'#d3e1da':'#e1e8df',.01,'#9eb1a7');Object.values(ROOMS).filter(r=>r.f===f&&r.w).forEach(r=>{rect3(f,r.x+.04,r.y+.04,r.w-.08,r.d-.08,r.fill,.022,'#a5b5ad');});if(f===1)rect3(f,17.7,0,2.7,DEP,'#ddc9a0',.024,'#a5b5ad');
 // fine plank seams and room activity highlight
 for(let r of Object.values(ROOMS).filter(r=>r.f===f&&r.w&&['kitchen','dining','family','living','parents','sons','baby','grandma'].includes(Object.keys(ROOMS).find(k=>ROOMS[k]===r)))){for(let i=1;i<r.w;i+=.7){let a=project(r.x+i,r.y+.04,.027,f),b=project(r.x+i,r.y+r.d-.04,.027,f);ctx.beginPath();ctx.moveTo(...a);ctx.lineTo(...b);ctx.strokeStyle='#52685b13';ctx.lineWidth=.5;ctx.stroke();}}
 let target=roomOf(robot.target==='dock'?'laundry':robot.target);if(target.f===f&&target.w){rect3(f,target.x+.16,target.y+.16,target.w-.32,target.d-.32,'#1ca78d15',.038,'#2aab97');}
@@ -549,7 +593,7 @@ function bedriddenGrandmaDraw(a){
  const shoulder=project(x,y-.54,z+.09,f);
  ellipse(shoulder[0],shoulder[1],S*.29,S*.115,'#b4aacb');
 }
-function personDraw(a,isRobot=false){if(Math.round(a.f)!==Number(show))return;if(!isRobot&&!a.visible)return;if(!isRobot&&a.bed&&!a.moving){bedriddenGrandmaDraw(a);return;}if(!isRobot&&a.seat&&!a.moving){seatedPersonDraw(a);return;}let [x,y]=pointAt(a),s=S*(isRobot?1.08:a.height??1),moving=a.moving,phase=a.phase||0,leg=moving?Math.sin(phase)*s*.11:0,bodyY=y-s*.49,headY=y-s*.92;ellipse(x,y,s*.30,s*.13,'#203b3d31');if(isRobot){ellipse(x,y,s*.53,s*.25,'#13c5b02b');ctx.strokeStyle='#0cae9d';ctx.lineWidth=1.2;ctx.beginPath();ctx.ellipse(x,y,s*.43,s*.20,0,0,Math.PI*2);ctx.stroke();}
+function personDraw(a,isRobot=false){if(Math.round(a.f)!==Number(show))return;if(!isRobot&&!a.visible)return;if(!isRobot&&a.bed&&!a.moving){bedriddenGrandmaDraw(a);return;}if(!isRobot&&a.seat&&!a.moving){seatedPersonDraw(a);return;}if(!isRobot&&!a.moving&&a.room==='pool'){const p=project(a.x,a.y,.16,0),z=S*a.height, wave=Math.sin(frame*2+a.x)*z*.09;ellipse(p[0],p[1]+wave,z*.43,z*.16,'#d0f0f0');ellipse(p[0],p[1]+wave-z*.08,z*.24,z*.12,a.color);ellipse(p[0]+z*.11,p[1]+wave-z*.22,z*.13,z*.15,'#d5aa89');ellipse(p[0]+z*.11,p[1]+wave-z*.29,z*.13,z*.07,pplHair(a.id));return;}let [x,y]=pointAt(a),s=S*(isRobot?1.08:a.height??1),moving=a.moving,phase=a.phase||0,leg=moving?Math.sin(phase)*s*.11:0,bodyY=y-s*.49,headY=y-s*.92;ellipse(x,y,s*.30,s*.13,'#203b3d31');if(isRobot){ellipse(x,y,s*.53,s*.25,'#13c5b02b');ctx.strokeStyle='#0cae9d';ctx.lineWidth=1.2;ctx.beginPath();ctx.ellipse(x,y,s*.43,s*.20,0,0,Math.PI*2);ctx.stroke();}
 function line(x1,y1,x2,y2,c,w){ctx.beginPath();ctx.moveTo(x1,y1);ctx.lineTo(x2,y2);ctx.strokeStyle=c;ctx.lineWidth=w;ctx.lineCap='round';ctx.stroke();}
 let main=isRobot?'#f3f7f6':a.color, edge=isRobot?'#234e58':shade(a.color,.62);line(x-s*.105,bodyY+s*.13,x-s*.12-leg,y-s*.06,edge,s*.135);line(x+s*.105,bodyY+s*.13,x+s*.12+leg,y-s*.06,edge,s*.135);line(x-s*.13-leg,y-s*.06,x-s*.19-leg,y,edge,s*.12);line(x+s*.13+leg,y-s*.06,x+s*.18+leg,y,edge,s*.12);ctx.fillStyle=main;ctx.beginPath();ctx.roundRect(x-s*.18,bodyY-s*.2,s*.36,s*.42,s*.09);ctx.fill();ctx.strokeStyle=edge;ctx.lineWidth=Math.max(.7,s*.028);ctx.stroke();let arm=moving?Math.sin(phase)*s*.12:isRobot?Math.sin(phase)*s*.055:0;line(x-s*.15,bodyY-s*.12,x-s*.26,bodyY+s*.18+arm,edge,s*.1);line(x+s*.15,bodyY-s*.12,x+s*.26,bodyY+s*.18-arm,edge,s*.1);if(isRobot){ctx.fillStyle='#f0f5f4';ctx.beginPath();ctx.roundRect(x-s*.17,headY-s*.06,s*.34,s*.29,s*.075);ctx.fill();ctx.strokeStyle='#214c57';ctx.stroke();ctx.fillStyle='#214c57';ctx.fillRect(x-s*.125,headY+s*.015,s*.25,s*.12);ellipse(x-s*.055,headY+s*.08,s*.028,s*.03,'#6cf5e6');ellipse(x+s*.055,headY+s*.08,s*.028,s*.03,'#6cf5e6');ellipse(x,bodyY-s*.02,s*.055,s*.055,'#10bcab');}else{ellipse(x,headY+s*.09,s*.15,s*.17,'#d5aa89');ellipse(x,headY+s*.021,s*.15,s*.085,pplHair(a.id));}
 }
@@ -565,7 +609,7 @@ function renderMapKey(){
  if(signature===mapKeySignature)return;
  mapKeySignature=signature;
  $('mapFloor').textContent=f?'Second floor':'First floor';
- const ids=f?['parents','bath2','sons','baby','bath1','grandma','hallway','stairs']:['laundry','kitchen','dining','toilet','family','living','hallway','stairs','entry'];
+ const ids=f?['parents','bath2','sons','baby','bath1','grandma','hallway','stairs']:['laundry','kitchen','dining','toilet','family','living','hallway','stairs','entry','garage','storage','workshop','garden','pool'];
  $('roomKey').innerHTML=ids.map(id=>{
  const r=ROOMS[id],name=id==='hallway'?'Hallway':id==='stairs'?(f?'Stairs / landing':'Stairs'):id==='family'?'Family room / TV':r.n;
  const fill=id==='hallway'?'#e1e8df':id==='stairs'?'#ddc9a0':r.fill;
